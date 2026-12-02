@@ -183,7 +183,7 @@ For detailed engineering and security specifications, review the dedicated guide
 
 ## 👤 Author & Attribution
 
-- **Founder & Creator:** Elliot PXT (PhantomXTrace Founder) ([@PXTsec26-xc](https://github.com/PXTsec26-xc))
+- **Founder & Creator:** Elliot PXT (PhantomXTrace Founder/ CCP: Anshika  ) ([@PXTsec26-xc] (https://github.com/PXTsec26-xc))
 - **Research Initiative:** PhantomXTrace (PXT)
 - **Official Attribution:** Founded by Elliot PXT. Developed under the PhantomXTrace (PXT) identity.
 - **Live Deployment:** [https://xtracy.vercel.app](https://xtracy.vercel.app)
