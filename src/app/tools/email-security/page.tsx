@@ -81,7 +81,7 @@ export default function EmailSecurityPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleAnalyze} className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
@@ -95,7 +95,7 @@ export default function EmailSecurityPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Inspecting SPF & DMARC...' : 'Analyze Email Security'}</span>
@@ -166,12 +166,12 @@ export default function EmailSecurityPage() {
             </GlassCard>
 
             <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+              <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
                 <span className="text-[10px] text-gray-400 font-bold uppercase block">DMARC Policy</span>
-                <span className="text-xs font-semibold text-purple-300">
+                <span className="text-xs font-semibold text-[#F5D799]">
                   {result.dmarc.present ? `p=${result.dmarc.policy}` : 'MISSING'}
                 </span>
               </div>
@@ -225,12 +225,12 @@ export default function EmailSecurityPage() {
             <GlassCard className="p-6 border-gray-800 flex flex-col justify-between gap-4">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between border-b border-gray-800 pb-2.5">
-                  <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#E8B95F] uppercase tracking-wider">
                     DMARC Anti-Spoofing Protocol
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      result.dmarc.present ? 'bg-purple-950 text-purple-300' : 'bg-red-950 text-red-300'
+                      result.dmarc.present ? 'bg-[#141D28] text-[#F5D799]' : 'bg-red-950 text-red-300'
                     }`}
                   >
                     {result.dmarc.present ? `p=${result.dmarc.policy}` : 'MISSING'}
@@ -238,7 +238,7 @@ export default function EmailSecurityPage() {
                 </div>
 
                 {result.dmarc.record ? (
-                  <div className="p-3 rounded-xl bg-darkBg-panel border border-gray-800 flex items-start justify-between gap-2 text-xs font-mono break-all text-purple-200">
+                  <div className="p-3 rounded-xl bg-darkBg-panel border border-gray-800 flex items-start justify-between gap-2 text-xs font-mono break-all text-[#F4F5F7]">
                     <span>{result.dmarc.record}</span>
                     <button
                       onClick={() => copyToClipboard(result.dmarc.record, 'dmarc')}
@@ -254,7 +254,7 @@ export default function EmailSecurityPage() {
                 <ul className="space-y-1 text-xs text-gray-300">
                   {result.dmarc.details.map((d: string, i: number) => (
                     <li key={i} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E8B95F]"></span>
                       <span>{d}</span>
                     </li>
                   ))}

@@ -74,7 +74,7 @@ export default function FootprintCheckerPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         {/* Toggle Mode */}
         <div className="flex items-center gap-2">
           <button
@@ -85,7 +85,7 @@ export default function FootprintCheckerPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               queryType === 'USERNAME'
-                ? 'bg-brand-cyan text-black shadow-glowCyan'
+                ? 'bg-[#E8B95F] text-[#07111C] shadow-glowCyan'
                 : 'bg-darkBg-panel text-gray-300 hover:bg-gray-800'
             }`}
           >
@@ -99,7 +99,7 @@ export default function FootprintCheckerPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               queryType === 'DOMAIN'
-                ? 'bg-brand-cyan text-black shadow-glowCyan'
+                ? 'bg-[#E8B95F] text-[#07111C] shadow-glowCyan'
                 : 'bg-darkBg-panel text-gray-300 hover:bg-gray-800'
             }`}
           >
@@ -130,7 +130,7 @@ export default function FootprintCheckerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Inspecting Footprint...' : 'Inspect Footprint'}</span>
@@ -180,7 +180,7 @@ export default function FootprintCheckerPage() {
                 </GlassCard>
 
                 <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+                  <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                     <Shield className="w-5 h-5" />
                   </div>
                   <div>
@@ -268,7 +268,7 @@ export default function FootprintCheckerPage() {
                         chk.status === 'SECURED'
                           ? 'bg-emerald-950 text-emerald-300'
                           : chk.status === 'FOUND'
-                          ? 'bg-blue-950 text-blue-300'
+                          ? 'bg-[#141D28] text-[#C5CBD2]'
                           : 'bg-gray-900 text-gray-500'
                       }`}
                     >

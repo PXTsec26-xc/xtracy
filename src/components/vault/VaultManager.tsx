@@ -38,7 +38,7 @@ export const VaultManager: React.FC = () => {
 
   if (!isUnlocked) {
     return (
-      <GlassCard className="max-w-md mx-auto p-8 border-brand-blue/30 shadow-2xl flex flex-col gap-6 text-center">
+      <GlassCard className="max-w-md mx-auto p-8 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-6 text-center">
         <div className="w-16 h-16 rounded-2xl bg-brand-blue/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan mx-auto shadow-glowBlue">
           <Lock className="w-8 h-8" />
         </div>
@@ -70,7 +70,7 @@ export const VaultManager: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-sm shadow-glowBlue hover:scale-[1.02] transition-all"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-sm shadow-glowBlue hover:scale-[1.02] transition-all"
           >
             Unlock Encrypted Vault
           </button>
@@ -125,7 +125,7 @@ export const VaultManager: React.FC = () => {
       </GlassCard>
 
       {/* Create New Encrypted Note Form */}
-      <GlassCard className="p-6 border-brand-blue/30 shadow-xl">
+      <GlassCard className="p-6 border-[#E8B95F]/35 shadow-xl">
         <h4 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan mb-4 flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add New Encrypted Note / Incident Record
         </h4>
@@ -175,7 +175,7 @@ export const VaultManager: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="self-end px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-xs shadow-glowBlue transition-all"
+            className="self-end px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-xs shadow-glowBlue transition-all"
           >
             Encrypt & Store Note
           </button>
@@ -198,7 +198,7 @@ export const VaultManager: React.FC = () => {
               <GlassCard key={note.id} className="p-5 border-gray-800 flex flex-col gap-3">
                 <div className="flex items-center justify-between border-b border-gray-800 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-md bg-purple-950 text-purple-300 border border-purple-800 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#141D28] text-[#F5D799] border border-[#E8B95F]/35 text-[11px] font-bold">
                       {note.category}
                     </span>
                     <h5 className="font-bold text-white text-base">{note.title}</h5>

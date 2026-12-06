@@ -72,7 +72,7 @@ export default function HttpInspectorPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleInspect} className="flex flex-col sm:flex-row gap-3">
           <div className="flex items-center gap-2 shrink-0">
             {(['GET', 'HEAD', 'OPTIONS'] as const).map((m) => (
@@ -82,7 +82,7 @@ export default function HttpInspectorPage() {
                 onClick={() => setMethod(m)}
                 className={`px-3 py-2 rounded-xl text-xs font-bold font-mono transition-all ${
                   method === m
-                    ? 'bg-brand-cyan text-black shadow-glowCyan'
+                    ? 'bg-[#E8B95F] text-[#07111C] shadow-glowCyan'
                     : 'bg-darkBg-panel text-gray-400 hover:bg-gray-800'
                 }`}
               >
@@ -103,7 +103,7 @@ export default function HttpInspectorPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shrink-0"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Sending Request...' : 'Send HTTP Request'}</span>
@@ -130,7 +130,7 @@ export default function HttpInspectorPage() {
                   result.statusCode >= 200 && result.statusCode < 300
                     ? 'bg-emerald-950 text-emerald-400'
                     : result.statusCode >= 300 && result.statusCode < 400
-                    ? 'bg-blue-950 text-blue-400'
+                    ? 'bg-[#141D28] text-[#E8B95F]'
                     : 'bg-red-950 text-red-400'
                 }`}
               >
@@ -155,7 +155,7 @@ export default function HttpInspectorPage() {
             </GlassCard>
 
             <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+              <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                 <FileCode className="w-5 h-5" />
               </div>
               <div>
@@ -197,7 +197,7 @@ export default function HttpInspectorPage() {
                         Secure: {cookie.hasSecure ? 'YES' : 'NO'}
                       </span>
                       {cookie.sameSite && (
-                        <span className="px-2 py-0.5 rounded bg-blue-950 text-blue-300 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-[#141D28] text-[#C5CBD2] text-[10px] font-bold">
                           SameSite={cookie.sameSite}
                         </span>
                       )}

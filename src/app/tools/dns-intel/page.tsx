@@ -85,7 +85,7 @@ export default function DnsIntelPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Globe className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
@@ -101,7 +101,7 @@ export default function DnsIntelPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Resolving DNS Zones...' : 'Resolve DNS Records'}</span>
@@ -161,7 +161,7 @@ export default function DnsIntelPage() {
             </GlassCard>
 
             <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+              <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -214,7 +214,7 @@ export default function DnsIntelPage() {
                       onClick={() => setActiveTab(type)}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                         activeTab === type
-                          ? 'bg-brand-cyan text-black shadow-glowCyan'
+                          ? 'bg-[#E8B95F] text-[#07111C] shadow-glowCyan'
                           : 'bg-darkBg-panel text-gray-300 hover:bg-gray-800'
                       }`}
                     >

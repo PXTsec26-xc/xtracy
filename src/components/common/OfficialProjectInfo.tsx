@@ -12,7 +12,7 @@ export const OfficialProjectInfo: React.FC = () => {
         <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan flex items-center gap-2">
           <ShieldCheck className="w-4 h-4" /> Official Project Information
         </h3>
-        <span className="px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 font-mono font-bold text-[10px] border border-cyan-800">
+        <span className="px-2.5 py-0.5 rounded bg-[#141D28] text-[#F5D799] font-mono font-bold text-[10px] border border-[#E8B95F]/35">
           OFFICIAL ATTRIBUTION
         </span>
       </div>

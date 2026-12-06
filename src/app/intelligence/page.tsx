@@ -86,7 +86,7 @@ export default function IntelligencePage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <GlassCard className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-brand-blue/30">
+      <GlassCard className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-[#E8B95F]/35">
         <div className="relative w-full sm:w-72">
           <label htmlFor="intel-search-input" className="sr-only">
             Search threat intelligence reports
@@ -109,7 +109,7 @@ export default function IntelligencePage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-brand-blue text-white shadow-glowBlue border border-brand-cyan'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue border border-brand-cyan'
                   : 'bg-darkBg-panel/60 text-gray-400 border border-gray-800 hover:text-white'
               }`}
             >

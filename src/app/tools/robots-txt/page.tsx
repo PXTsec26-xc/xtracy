@@ -80,7 +80,7 @@ export default function RobotsTxtPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleInspect} className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
@@ -94,7 +94,7 @@ export default function RobotsTxtPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Inspecting Robots.txt...' : 'Inspect robots.txt'}</span>
@@ -145,12 +145,12 @@ export default function RobotsTxtPage() {
                 </GlassCard>
 
                 <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+                  <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] text-gray-400 font-bold uppercase block">Disallow Directives</span>
-                    <span className="text-sm font-extrabold text-purple-300">
+                    <span className="text-sm font-extrabold text-[#F5D799]">
                       {result.totalDisallowRules} Rules
                     </span>
                   </div>

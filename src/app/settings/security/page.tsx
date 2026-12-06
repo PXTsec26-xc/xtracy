@@ -90,7 +90,7 @@ export default function SecuritySettingsPage() {
         )}
 
         {/* Change Password Form */}
-        <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+        <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-brand-cyan flex items-center gap-2">
             <Key className="w-4 h-4" /> Change Account Password
           </h2>
@@ -134,7 +134,7 @@ export default function SecuritySettingsPage() {
             <button
               type="submit"
               disabled={isUpdating}
-              className="self-end px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-xs shadow-glowBlue hover:brightness-110 transition-all disabled:opacity-60"
+              className="self-end px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-xs shadow-glowBlue hover:brightness-110 transition-all disabled:opacity-60"
             >
               {isUpdating ? 'Updating Password...' : 'Update Password'}
             </button>
@@ -145,7 +145,7 @@ export default function SecuritySettingsPage() {
         <GlassCard className="p-6 border-amber-700/40 flex flex-col gap-4">
           <div className="flex items-center justify-between border-b border-gray-800 pb-3 flex-wrap gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-950 border border-purple-800 flex items-center justify-center text-purple-300">
+              <div className="w-9 h-9 rounded-xl bg-[#141D28] border border-[#E8B95F]/35 flex items-center justify-center text-[#F5D799]">
                 <Smartphone className="w-5 h-5" />
               </div>
               <div>

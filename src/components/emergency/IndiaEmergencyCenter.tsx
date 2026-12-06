@@ -28,8 +28,8 @@ export const INDIA_EMERGENCY_CONTACTS = [
     scope: 'National 24/7 Toll-Free Women Safety Helpline',
     description: 'Dedicated 24/7 confidential support for women facing online harassment, cyberstalking, domestic violence, extortion, or threats.',
     whenToCall: 'Call when experiencing online stalking, blackmail, harassment, or requiring female-focused safety assistance.',
-    badgeColor: 'bg-purple-600 text-white border-purple-500',
-    cardBorder: 'border-purple-500/50 bg-gradient-to-br from-purple-950/40 via-darkBg-card to-slate-900',
+    badgeColor: 'bg-[#E8B95F] text-[#07111C] border-[#E8B95F]/45',
+    cardBorder: 'border-[#E8B95F]/45 bg-gradient-to-br from-[#141D28] via-[#111923] to-slate-900',
     isPrimary: false,
   },
   {
@@ -41,8 +41,8 @@ export const INDIA_EMERGENCY_CONTACTS = [
     scope: 'Direct Police Control Room Access',
     description: 'Direct emergency line to state police control rooms for urgent law enforcement assistance and criminal incident reporting.',
     whenToCall: 'Call for immediate police assistance or when 112 routing is unavailable locally.',
-    badgeColor: 'bg-blue-600 text-white border-blue-500',
-    cardBorder: 'border-blue-500/40 bg-darkBg-panel/60',
+    badgeColor: 'bg-[#E8B95F] text-[#07111C] border-[#E8B95F]/50',
+    cardBorder: 'border-[#E8B95F]/40 bg-[#141D28]/60',
     isPrimary: false,
   },
   {
@@ -166,7 +166,7 @@ export const IndiaEmergencyCenter: React.FC<IndiaEmergencyCenterProps> = ({ comp
               className={`w-full py-3.5 rounded-xl text-center font-bold text-sm transition-all flex items-center justify-center gap-2 ${
                 contact.isPrimary
                   ? 'bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-950/50'
-                  : 'bg-brand-blue hover:bg-brand-electric text-white shadow-glowBlue'
+                  : 'bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] shadow-glowBlue'
               }`}
             >
               <PhoneCall className="w-4 h-4" />

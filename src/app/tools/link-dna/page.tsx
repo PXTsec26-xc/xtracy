@@ -103,7 +103,7 @@ export default function LinkDNAToolPage() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-black text-white flex items-center gap-2">
-              <Dna className="w-8 h-8 text-purple-400" />
+              <Dna className="w-8 h-8 text-[#E8B95F]" />
               Link DNA — Live URL &amp; Redirect Profiler
             </h1>
             <Badge type="productStatus" value="SSRF-PINNED TRACER" size="sm" />
@@ -118,7 +118,7 @@ export default function LinkDNAToolPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-purple-500/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/30 flex flex-col gap-4">
         <form onSubmit={handleProfile} className="flex flex-col gap-3 text-xs">
           <label htmlFor="link-dna-url-input" className="font-bold text-gray-300">
             Target URL to Profile &amp; Unshorten:
@@ -130,13 +130,13 @@ export default function LinkDNAToolPage() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="Enter URL (e.g. https://example.org)"
-              className="flex-1 p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-white text-xs focus:border-purple-400"
+              className="flex-1 p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-white text-xs focus:border-[#E8B95F]"
               required
             />
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs shadow-glowBlue hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowGold hover:brightness-105 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Dna className="w-4 h-4" />
               <span>{loading ? 'Tracing Hops...' : 'Generate Link DNA'}</span>
@@ -154,12 +154,12 @@ export default function LinkDNAToolPage() {
 
       {/* Live DNA Profile Render */}
       {dna && (
-        <GlassCard className="p-6 border-purple-500/40 flex flex-col gap-6 text-xs">
+        <GlassCard className="p-6 border-[#E8B95F]/40 flex flex-col gap-6 text-xs">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-purple-400 flex items-center gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#E8B95F] flex items-center gap-2">
               <Globe className="w-4 h-4" /> Link DNA Profile Breakdown
             </h2>
-            <span className="px-3 py-1 rounded-full bg-purple-950/70 border border-purple-700/50 text-purple-200 font-bold text-[11px]">
+            <span className="px-3 py-1 rounded-full bg-[#141D28] border border-[#E8B95F]/35 text-[#F4F5F7] font-bold text-[11px]">
               {dna.hopCount} Redirect Hop{dna.hopCount === 1 ? '' : 's'}
             </span>
           </div>
@@ -172,7 +172,7 @@ export default function LinkDNAToolPage() {
 
             <div className="p-4 rounded-xl bg-darkBg-panel border border-gray-800 flex flex-col gap-1">
               <span className="text-[10px] text-gray-400 uppercase">Final Protocol</span>
-              <strong className="text-purple-300 text-sm">{dna.protocol}</strong>
+              <strong className="text-[#F5D799] text-sm">{dna.protocol}</strong>
             </div>
 
             <div className="p-4 rounded-xl bg-darkBg-panel border border-gray-800 flex flex-col gap-1">
@@ -193,12 +193,12 @@ export default function LinkDNAToolPage() {
                   </span>
                 )}
                 {dna.crossedDomains && (
-                  <span className="px-2 py-0.5 rounded bg-purple-950 border border-purple-700 text-purple-300 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#141D28] border border-[#E8B95F]/35 text-[#F5D799] text-[10px] font-bold">
                     Cross-Domain Redirect
                   </span>
                 )}
                 {dna.trackingParamsFound.length > 0 && (
-                  <span className="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700 text-cyan-300 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#141D28] border border-[#E8B95F]/35 text-[#F5D799] text-[10px] font-bold">
                     Trackers Strippable: {dna.trackingParamsFound.join(', ')}
                   </span>
                 )}
@@ -211,7 +211,7 @@ export default function LinkDNAToolPage() {
             <div className="flex items-center gap-2 overflow-x-auto p-3 rounded-xl bg-darkBg-panel border border-gray-800">
               {dna.hops.map((hop, idx) => (
                 <React.Fragment key={`${hop.step}-${hop.host}`}>
-                  <div className="px-3 py-1.5 rounded bg-gray-900 border border-gray-800 text-purple-200 text-[11px] font-mono whitespace-nowrap flex flex-col">
+                  <div className="px-3 py-1.5 rounded bg-gray-900 border border-gray-800 text-[#F4F5F7] text-[11px] font-mono whitespace-nowrap flex flex-col">
                     <span className="text-[10px] text-gray-400">
                       Hop {hop.step} • HTTP {hop.statusCode}
                     </span>

@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
         <div className="flex flex-col gap-2 border-t border-gray-800 pt-4">
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <EyeOff className="w-5 h-5 text-purple-400" />
+            <EyeOff className="w-5 h-5 text-[#E8B95F]" />
             3. Client-Side Scam Check Processing
           </h3>
           <p className="text-gray-300">

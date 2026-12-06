@@ -166,7 +166,7 @@ export default function SafeVaultPage() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-black text-white flex items-center gap-2">
-              <Lock className="w-8 h-8 text-emerald-400" />
+              <Lock className="w-8 h-8 text-[#E8B95F]" />
               Cryptographic Safe Vault
             </h1>
             <Badge type="productStatus" value="AES-256-GCM WEBCRYPTO" size="sm" />
@@ -201,12 +201,12 @@ export default function SafeVaultPage() {
       )}
 
       {/* Lock Status & Emergency Controls Bar */}
-      <GlassCard className="p-6 border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           {isUnlocked ? (
             <Unlock className="w-6 h-6 text-emerald-400" />
           ) : (
-            <Lock className="w-6 h-6 text-amber-400" />
+            <Lock className="w-6 h-6 text-[#E8B95F]" />
           )}
           <div>
             <span className="text-[10px] text-gray-400 uppercase font-bold">Vault Security Status</span>
@@ -274,9 +274,9 @@ export default function SafeVaultPage() {
 
       {/* Unlock Vault Form (If Locked) */}
       {!isUnlocked ? (
-        <GlassCard className="p-8 border-gray-800 max-w-xl mx-auto w-full flex flex-col gap-4">
+        <GlassCard className="p-8 border-[#E8B95F]/30 max-w-xl mx-auto w-full flex flex-col gap-4">
           <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-emerald-400" />
+            <KeyRound className="w-5 h-5 text-[#E8B95F]" />
             {encryptedRecords.length > 0 ? 'Unlock Existing Vault' : 'Initialize & Unlock Safe Vault'}
           </h3>
 
@@ -311,7 +311,7 @@ export default function SafeVaultPage() {
             <button
               type="submit"
               disabled={isBusy}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xs shadow-glowBlue hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-black text-xs shadow-glowGold hover:brightness-105 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Unlock className="w-4 h-4" />
               <span>{isBusy ? 'Deriving Key & Decrypting...' : 'Derive PBKDF2 Key & Unlock Vault'}</span>

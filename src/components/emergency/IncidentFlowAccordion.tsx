@@ -99,7 +99,7 @@ export const IncidentFlowAccordion: React.FC = () => {
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800">
-                    <h5 className="font-bold text-purple-300 uppercase text-[11px] mb-2">When To Escalate</h5>
+                    <h5 className="font-bold text-[#F5D799] uppercase text-[11px] mb-2">When To Escalate</h5>
                     <p className="text-gray-300 leading-relaxed">{scen.whenToEscalate}</p>
                   </div>
                 </div>

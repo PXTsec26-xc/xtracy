@@ -20,7 +20,7 @@ export const InteractiveThreatMap: React.FC = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* Filters Bar */}
-      <GlassCard className="p-4 flex flex-wrap items-center justify-between gap-4 border-brand-blue/30">
+      <GlassCard className="p-4 flex flex-wrap items-center justify-between gap-4 border-[#E8B95F]/35">
         <div className="flex items-center gap-2 text-xs font-bold uppercase text-brand-cyan">
           <Filter className="w-4 h-4" />
           <span>Incident Filters:</span>
@@ -35,7 +35,7 @@ export const InteractiveThreatMap: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-brand-blue text-white shadow-glowBlue border border-brand-cyan'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue border border-brand-cyan'
                   : 'bg-darkBg-panel/60 text-gray-400 border border-gray-800 hover:text-white'
               }`}
             >
@@ -50,7 +50,7 @@ export const InteractiveThreatMap: React.FC = () => {
       {/* Map Visual Container */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Visual Map Canvas Grid */}
-        <GlassCard className="lg:col-span-2 p-6 min-h-[420px] flex flex-col justify-between relative border-brand-blue/30 overflow-hidden group">
+        <GlassCard className="lg:col-span-2 p-6 min-h-[420px] flex flex-col justify-between relative border-[#E8B95F]/35 overflow-hidden group">
           {/* Subtle World Map Grid Overlay */}
           <div className="absolute inset-0 bg-[radial-gradient(#00b4d8_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
 
@@ -76,7 +76,7 @@ export const InteractiveThreatMap: React.FC = () => {
                   className={`p-4 rounded-xl text-left flex flex-col gap-2 transition-all duration-300 backdrop-blur-lg border ${
                     active
                       ? 'bg-brand-blue/25 border-brand-cyan shadow-glowBlue scale-[1.03]'
-                      : 'bg-darkBg-panel/60 border-gray-800/80 hover:border-brand-blue/40'
+                      : 'bg-darkBg-panel/60 border-gray-800/80 hover:border-[#E8B95F]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -101,7 +101,7 @@ export const InteractiveThreatMap: React.FC = () => {
         </GlassCard>
 
         {/* Pin Details Drawer */}
-        <GlassCard className="p-6 border-brand-blue/30 flex flex-col justify-between gap-4">
+        <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col justify-between gap-4">
           {selectedPin ? (
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between border-b border-gray-800 pb-3">

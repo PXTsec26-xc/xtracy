@@ -47,7 +47,7 @@ export default function PhishLensToolPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-black text-white flex items-center gap-2">
-              <ShieldAlert className="w-8 h-8 text-amber-400" />
+              <ShieldAlert className="w-8 h-8 text-[#E8B95F]" />
               PhishLens Social Engineering Analyzer
             </h1>
             <Badge type="productStatus" value="PHISHING ANALYZER" size="sm" />
@@ -59,7 +59,7 @@ export default function PhishLensToolPage() {
       </div>
 
       {/* Input Form */}
-      <GlassCard className="p-6 border-amber-500/30 shadow-2xl flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-4">
         <form onSubmit={handleAnalyze} className="flex flex-col gap-4 text-xs">
           <label className="font-bold text-gray-300">Paste Message, SMS, or Email Text:</label>
           <textarea
@@ -67,14 +67,14 @@ export default function PhishLensToolPage() {
             onChange={(e) => setContent(e.target.value)}
             placeholder="e.g. URGENT: Your bank account will be blocked in 2 hours. Click here to verify OTP..."
             rows={4}
-            className="p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-white placeholder-gray-500 text-xs focus:border-amber-400 resize-none"
+            className="p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-white placeholder-gray-500 text-xs focus:border-[#E8B95F] resize-none"
             required
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowGold hover:brightness-105 transition-all flex items-center gap-2"
           >
             <ShieldAlert className="w-4 h-4" />
             <span>{loading ? 'Analyzing Tactics...' : 'Run PhishLens Diagnostic'}</span>

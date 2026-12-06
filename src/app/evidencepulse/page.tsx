@@ -338,7 +338,7 @@ export default function EvidencePulsePage() {
       </div>
 
       {/* Add Evidence Form */}
-      <GlassCard className="p-6 border-brand-blue/40 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/40 flex flex-col gap-4">
         <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Evidence Item to Continuity Chain
         </h3>
@@ -428,7 +428,7 @@ export default function EvidencePulsePage() {
           <button
             type="submit"
             disabled={loading}
-            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>{loading ? 'Canonicalizing & Linking...' : 'Add to Evidence Continuity Chain'}</span>
@@ -449,7 +449,7 @@ export default function EvidencePulsePage() {
               onClick={() => setViewMode('VICTIM')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'VICTIM'
-                  ? 'bg-brand-blue text-white shadow-glowBlue'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
                   : 'bg-darkBg-panel text-gray-400 border border-gray-800'
               }`}
             >
@@ -460,7 +460,7 @@ export default function EvidencePulsePage() {
               onClick={() => setViewMode('INVESTIGATION')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'INVESTIGATION'
-                  ? 'bg-brand-blue text-white shadow-glowBlue'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
                   : 'bg-darkBg-panel text-gray-400 border border-gray-800'
               }`}
             >
@@ -478,7 +478,7 @@ export default function EvidencePulsePage() {
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono font-bold text-brand-cyan text-sm">{item.id}</span>
-                  <span className="px-2 py-0.5 rounded bg-gray-900 text-purple-300 font-bold text-[10px] border border-gray-800">
+                  <span className="px-2 py-0.5 rounded bg-gray-900 text-[#F5D799] font-bold text-[10px] border border-gray-800">
                     Seq #{item.sequence}
                   </span>
                   <span className="text-gray-400 text-[11px]">via {item.platform}</span>

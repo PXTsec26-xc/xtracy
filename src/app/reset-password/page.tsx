@@ -35,7 +35,7 @@ export default function ResetPasswordPage() {
         <div className="flex flex-col gap-2.5 text-xs">
           <Link
             href="/settings/security"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold shadow-glowBlue flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold shadow-glowBlue flex items-center justify-center gap-2"
           >
             <Key className="w-4 h-4" />
             <span>Open Account Security Settings</span>

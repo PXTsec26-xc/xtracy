@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { XtracyLogo } from '@/components/common/XtracyLogo';
 import { UserNavMenu } from '@/components/auth/UserNavMenu';
 import {
@@ -10,122 +10,234 @@ import {
   ChevronDown,
   Menu,
   X,
+  Bell,
   Shield,
-  Briefcase,
-  Dna,
   ShieldCheck,
-  Terminal,
+  Briefcase,
   Lock,
+  Terminal,
+  FileText,
+  Mail,
+  Globe,
+  LogOut,
   ArrowRight,
-  ExternalLink,
+  Sparkles,
 } from 'lucide-react';
+
+interface SearchResultItem {
+  id: string;
+  title: string;
+  category: string;
+  href: string;
+  snippet: string;
+}
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const [legalOpen, setLegalOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
 
-  const toolsRef = useRef<HTMLDivElement>(null);
-  const legalRef = useRef<HTMLDivElement>(null);
+  const platformRef = useRef<HTMLDivElement>(null);
+  const solutionsRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Close dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (toolsRef.current && !toolsRef.current.contains(e.target as Node)) {
-        setToolsOpen(false);
+      if (platformRef.current && !platformRef.current.contains(e.target as Node)) {
+        setPlatformOpen(false);
       }
-      if (legalRef.current && !legalRef.current.contains(e.target as Node)) {
-        setLegalOpen(false);
+      if (solutionsRef.current && !solutionsRef.current.contains(e.target as Node)) {
+        setSolutionsOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPlatformOpen(false);
+        setSolutionsOpen(false);
+        setSearchOpen(false);
+        setMobileOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  const toolItems = [
-    { name: 'XTRACY NEXUS Engine', desc: 'Central multi-vector threat analyzer', href: '/nexus', icon: Briefcase },
-    { name: 'Real Scam Check', desc: 'Heuristic text & lure risk evaluation', href: '/scam-check', icon: ShieldCheck },
-    { name: 'EvidencePulse™ SHA-256', desc: 'RFC 8785 canonical manifest pipeline', href: '/evidencepulse', icon: Dna },
-    { name: 'Security Posture Check', desc: 'Passive header & DNS diagnostic', href: '/tools/security-posture', icon: Shield },
-    { name: 'Safe Vault (AES-GCM)', desc: 'Zero-knowledge encrypted client storage', href: '/safe-vault', icon: Lock },
-    { name: 'Security Test Lab', desc: '7 automated in-browser unit tests', href: '/test-lab', icon: Terminal },
-    { name: 'View All 31 Tools →', desc: 'Explore complete diagnostic suite', href: '/tools', icon: ArrowRight },
+  useEffect(() => {
+    if (searchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 40);
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(searchQuery.trim())}`, {
+          signal: controller.signal,
+        });
+        const json = await res.json();
+        if (json?.success && Array.isArray(json.data?.items)) {
+          setSearchResults(json.data.items);
+        }
+      } catch {
+        // Silent cancel on typing
+      }
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery]);
+
+  const platformItems = [
+    { name: 'Security Console (NEXUS)', desc: 'Unified OSINT & multi-vector workspace', href: '/nexus', icon: Briefcase },
+    { name: 'Scam Check', desc: 'Detect and assess online fraud', href: '/scam-check', icon: ShieldCheck },
+    { name: 'PhishLens', desc: 'Analyze emails and phishing attempts', href: '/tools/phishlens', icon: Mail },
+    { name: 'AI Assistant', desc: 'Security-focused analysis and guidance', href: '/assistant', icon: Sparkles },
+    { name: 'Evidence Vault', desc: 'Encrypted and verifiable evidence management', href: '/safe-vault', icon: Lock },
+    { name: 'Security Reports', desc: 'Professional investigation reports & verification', href: '/tools/report-generator', icon: FileText },
+    { name: 'All Security Tools →', desc: 'Explore complete diagnostic tool directory', href: '/tools', icon: ArrowRight },
   ];
 
-  const legalItems = [
-    { name: 'Legal Terms & Policy', href: '/legal' },
-    { name: 'Intellectual Property', href: '/intellectual-property' },
-    { name: 'Ownership Declaration', href: '/ownership' },
-    { name: 'Governance & Pilot Scope', href: '/governance' },
-    { name: 'Transparency Center', href: '/transparency' },
+  const solutionsItems = [
+    { name: 'Security Posture Check', desc: 'Passive HTTPS, DNS & header audit', href: '/tools/security-posture', icon: Shield },
+    { name: 'Global Safety Network', desc: 'Official national CERTs & emergency help', href: '/global-safety', icon: Globe },
+    { name: 'Security Test Lab', desc: 'In-browser cryptographic self-tests', href: '/test-lab', icon: Terminal },
+    { name: 'Organization Preview (PXT)', desc: 'Workspace governance UI preview', href: '/organization', icon: Briefcase },
+    { name: 'Founder Identity', desc: 'Elliot PXT sec26 — Sole Founder', href: '/founder', icon: ShieldCheck },
+    { name: 'Legal, IP & Governance', desc: 'Ownership, transparency & compliance', href: '/legal', icon: FileText },
   ];
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchResults.length > 0) {
+      setSearchOpen(false);
+      router.push(searchResults[0].href);
+    } else if (searchQuery.trim()) {
+      setSearchOpen(false);
+      router.push('/tools');
+    }
+  };
+
+  const handleQuickExit = () => {
+    window.location.replace('https://www.google.com');
+  };
+
+  const isHome = pathname === '/';
+  const isPlatformActive =
+    pathname.startsWith('/tools') ||
+    pathname === '/nexus' ||
+    pathname === '/scam-check' ||
+    pathname === '/safe-vault' ||
+    pathname === '/assistant' ||
+    pathname === '/evidence';
+  const isSolutionsActive =
+    pathname === '/global-safety' ||
+    pathname === '/organization' ||
+    pathname === '/womens-safety' ||
+    pathname === '/test-lab';
+  const isResearchActive = pathname === '/intelligence' || pathname === '/threat-map';
+  const isResourcesActive = pathname === '/learning' || pathname === '/changelog' || pathname === '/press';
+  const isAboutActive =
+    pathname === '/about' ||
+    pathname === '/founder' ||
+    pathname === '/governance' ||
+    pathname === '/transparency' ||
+    pathname === '/legal' ||
+    pathname === '/intellectual-property' ||
+    pathname === '/ownership';
 
   return (
-    <header className="sticky top-3 z-50 px-3 sm:px-6 max-w-7xl mx-auto w-full">
-      <nav className="rounded-full bg-[#050b16]/90 border border-sky-500/25 backdrop-blur-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all">
-        {/* Brand Logo Lockup */}
-        <div className="flex items-center shrink-0">
-          <XtracyLogo size="sm" variant="auto" priority={true} />
+    <header className="sticky top-0 z-50 w-full bg-[rgba(7,17,28,0.78)] backdrop-blur-2xl border-b border-[rgba(232,185,95,0.22)] shadow-[0_10px_34px_rgba(0,0,0,0.55)]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+        {/* Left Brand Lockup + Reference Diagonal Divider */}
+        <div className="flex items-center gap-4 shrink-0">
+          <XtracyLogo variant="hq" size="sm" priority={true} />
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-block h-6 w-px bg-[rgba(232,185,95,0.35)] rotate-[18deg]"
+          />
         </div>
 
-        {/* Center Desktop Navigation Links (Pill Style as in UI Reference) */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-[12px] font-medium tracking-wide">
+        {/* Center Desktop Site Navigation */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 xl:gap-2 text-[13px] font-medium">
           <Link
             href="/"
-            className={`px-3.5 py-1 rounded-full transition-all ${
-              pathname === '/'
-                ? 'bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.3)]'
-                : 'text-gray-300 hover:text-white hover:bg-slate-800/40'
+            aria-current={isHome ? 'page' : undefined}
+            className={`relative px-3.5 py-2 rounded-lg transition-colors ${
+              isHome
+                ? 'text-[#F4F5F7] font-semibold'
+                : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
             }`}
           >
-            Home
+            <span>Home</span>
+            {isHome && (
+              <span
+                aria-hidden="true"
+                className="absolute left-3 right-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#E8B95F] to-transparent shadow-[0_0_12px_rgba(232,185,95,0.9)]"
+              />
+            )}
           </Link>
 
-          {/* Tools Dropdown */}
-          <div className="relative" ref={toolsRef}>
+          {/* Platform Dropdown */}
+          <div className="relative" ref={platformRef}>
             <button
               type="button"
-              aria-expanded={toolsOpen}
-              aria-haspopup="menu"
+              aria-expanded={platformOpen}
+              aria-controls="nav-platform-popover"
               onClick={() => {
-                setToolsOpen(!toolsOpen);
-                setLegalOpen(false);
+                setPlatformOpen((v) => !v);
+                setSolutionsOpen(false);
               }}
-              className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all ${
-                pathname.startsWith('/tools') || pathname === '/nexus' || pathname === '/scam-check'
-                  ? 'text-cyan-300 font-semibold'
-                  : 'text-gray-300 hover:text-white'
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors ${
+                isPlatformActive ? 'text-[#E8B95F] font-semibold' : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
               }`}
             >
-              <span>Tools</span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${toolsOpen ? 'rotate-180 text-cyan-400' : ''}`} />
+              <span>Platform</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${platformOpen ? 'rotate-180 text-[#E8B95F]' : ''}`}
+                aria-hidden="true"
+              />
             </button>
 
-            {toolsOpen && (
-              <div className="absolute top-full left-0 mt-3 w-80 rounded-2xl bg-[#070e1c]/95 border border-sky-500/30 backdrop-blur-2xl p-2 shadow-2xl flex flex-col gap-1 z-50 animate-fadeIn">
-                <div className="px-3 py-1.5 border-b border-gray-800 text-[10px] uppercase font-mono font-bold text-sky-400">
-                  Featured Intelligence Engines
+            {platformOpen && (
+              <div
+                id="nav-platform-popover"
+                className="absolute top-full left-0 mt-2 w-80 rounded-2xl bg-[rgba(13,22,34,0.96)] border border-[rgba(232,185,95,0.38)] backdrop-blur-2xl p-2 shadow-2xl flex flex-col gap-1 z-50 animate-fadeIn"
+              >
+                <div className="px-3 py-1.5 border-b border-[rgba(232,185,95,0.18)] text-[10px] uppercase font-mono font-bold tracking-widest text-[#E8B95F]">
+                  XTRACY 2.0 Modules
                 </div>
-                {toolItems.map((item) => {
+                {platformItems.map((item) => {
                   const Icon = item.icon;
                   return (
                     <Link
                       key={item.name}
                       href={item.href}
-                      onClick={() => setToolsOpen(false)}
-                      className="p-2.5 rounded-xl hover:bg-sky-500/10 flex items-center gap-3 transition-colors group"
+                      onClick={() => setPlatformOpen(false)}
+                      className="p-2.5 rounded-xl hover:bg-[rgba(232,185,95,0.1)] flex items-center gap-3 transition-colors group"
                     >
-                      <div className="p-2 rounded-lg bg-sky-950/60 border border-sky-800/50 text-cyan-400 group-hover:scale-105 transition-transform">
-                        <Icon className="w-4 h-4" />
+                      <div className="p-2 rounded-lg bg-[rgba(20,29,40,0.9)] border border-[rgba(232,185,95,0.28)] text-[#E8B95F]">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <div className="flex flex-col">
-                        <strong className="text-white text-xs group-hover:text-cyan-300 font-semibold">
+                        <strong className="text-[#F4F5F7] text-xs group-hover:text-[#E8B95F] font-semibold">
                           {item.name}
                         </strong>
-                        <span className="text-[10px] text-gray-400">{item.desc}</span>
+                        <span className="text-[11px] text-[#C5CBD2]">{item.desc}</span>
                       </div>
                     </Link>
                   );
@@ -134,228 +246,240 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          <Link
-            href="/about"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/about' ? 'text-cyan-300 font-semibold' : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            About
-          </Link>
-
-          <Link
-            href="/founder"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/founder'
-                ? 'bg-cyan-500/20 border border-cyan-400/80 text-cyan-300 font-semibold shadow-[0_0_10px_rgba(34,211,238,0.2)]'
-                : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            Founder
-          </Link>
-
-          <Link
-            href="/governance"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/governance' ? 'text-cyan-300 font-semibold' : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            Governance
-          </Link>
-
-          <Link
-            href="/transparency"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/transparency' ? 'text-cyan-300 font-semibold' : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            Transparency
-          </Link>
-
-          <Link
-            href="/intellectual-property"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/intellectual-property' ? 'text-cyan-300 font-semibold' : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            Intellectual Property
-          </Link>
-
-          <Link
-            href="/press"
-            className={`px-3 py-1 rounded-full transition-all ${
-              pathname === '/press' ? 'text-cyan-300 font-semibold' : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            Press
-          </Link>
-
-          {/* Legal Dropdown */}
-          <div className="relative" ref={legalRef}>
+          {/* Solutions Dropdown */}
+          <div className="relative" ref={solutionsRef}>
             <button
               type="button"
-              aria-expanded={legalOpen}
-              aria-haspopup="menu"
+              aria-expanded={solutionsOpen}
+              aria-controls="nav-solutions-popover"
               onClick={() => {
-                setLegalOpen(!legalOpen);
-                setToolsOpen(false);
+                setSolutionsOpen((v) => !v);
+                setPlatformOpen(false);
               }}
-              className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all ${
-                pathname === '/legal' || pathname === '/ownership'
-                  ? 'text-cyan-300 font-semibold'
-                  : 'text-gray-300 hover:text-white'
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors ${
+                isSolutionsActive ? 'text-[#E8B95F] font-semibold' : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
               }`}
             >
-              <span>Legal</span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${legalOpen ? 'rotate-180 text-cyan-400' : ''}`} />
+              <span>Solutions</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${solutionsOpen ? 'rotate-180 text-[#E8B95F]' : ''}`}
+                aria-hidden="true"
+              />
             </button>
 
-            {legalOpen && (
-              <div className="absolute top-full right-0 mt-3 w-56 rounded-2xl bg-[#070e1c]/95 border border-sky-500/30 backdrop-blur-2xl p-2 shadow-2xl flex flex-col gap-1 z-50 animate-fadeIn">
-                {legalItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setLegalOpen(false)}
-                    className="px-3 py-2 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-sky-500/10 transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+            {solutionsOpen && (
+              <div
+                id="nav-solutions-popover"
+                className="absolute top-full left-0 mt-2 w-80 rounded-2xl bg-[rgba(13,22,34,0.96)] border border-[rgba(232,185,95,0.38)] backdrop-blur-2xl p-2 shadow-2xl flex flex-col gap-1 z-50 animate-fadeIn"
+              >
+                <div className="px-3 py-1.5 border-b border-[rgba(232,185,95,0.18)] text-[10px] uppercase font-mono font-bold tracking-widest text-[#E8B95F]">
+                  Safety &amp; Organizational Solutions
+                </div>
+                {solutionsItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setSolutionsOpen(false)}
+                      className="p-2.5 rounded-xl hover:bg-[rgba(232,185,95,0.1)] flex items-center gap-3 transition-colors group"
+                    >
+                      <div className="p-2 rounded-lg bg-[rgba(20,29,40,0.9)] border border-[rgba(232,185,95,0.28)] text-[#E8B95F]">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div className="flex flex-col">
+                        <strong className="text-[#F4F5F7] text-xs group-hover:text-[#E8B95F] font-semibold">
+                          {item.name}
+                        </strong>
+                        <span className="text-[11px] text-[#C5CBD2]">{item.desc}</span>
+                      </div>
+                    </Link>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={handleQuickExit}
+                  className="mt-1 p-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/70 border border-red-800/60 flex items-center gap-2.5 text-red-200 text-xs font-semibold transition-colors"
+                >
+                  <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Quick Exit Safety Escape</span>
+                </button>
               </div>
             )}
           </div>
-        </div>
-
-        {/* Right Section: Search & Launch XTRACY Button */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Quick Search Button */}
-          <Link
-            href="/tools"
-            className="p-2 rounded-full text-gray-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors"
-            title="Search Tools & Indicators"
-            aria-label="Search"
-          >
-            <Search className="w-4 h-4" />
-          </Link>
-
-          {/* User Nav Menu for Authentication */}
-          <div className="hidden sm:block">
-            <UserNavMenu />
-          </div>
-
-          {/* Launch XTRACY Primary Action Button */}
-          <Link
-            href="/nexus"
-            className="px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-[#020817] font-black text-xs tracking-wider uppercase shadow-[0_0_18px_rgba(34,211,238,0.45)] transition-all hover:scale-105 flex items-center gap-1.5 shrink-0"
-          >
-            <span>Launch XTRACY</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-
-          {/* Mobile Menu Hamburger */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-xl bg-slate-900/80 border border-sky-500/30 text-gray-300 hover:text-white"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Drawer Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden mt-2 rounded-2xl bg-[#060c18]/95 border border-sky-500/30 backdrop-blur-2xl p-4 shadow-2xl flex flex-col gap-2 max-h-[80vh] overflow-y-auto animate-fadeIn">
-          <div className="pb-2 border-b border-gray-800 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-widest text-sky-400">Navigation</span>
-            <UserNavMenu />
-          </div>
 
           <Link
-            href="/"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-white hover:bg-sky-500/10"
+            href="/intelligence"
+            aria-current={isResearchActive ? 'page' : undefined}
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isResearchActive ? 'text-[#E8B95F] font-semibold' : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
+            }`}
           >
-            Home
+            Research
           </Link>
+
           <Link
-            href="/nexus"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-sky-500/10"
+            href="/learning"
+            aria-current={isResourcesActive ? 'page' : undefined}
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isResourcesActive ? 'text-[#E8B95F] font-semibold' : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
+            }`}
           >
-            XTRACY NEXUS Engine
+            Resources
           </Link>
-          <Link
-            href="/tools"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
-          >
-            All 31 Security Tools
-          </Link>
-          <Link
-            href="/scam-check"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
-          >
-            Scam Check
-          </Link>
+
           <Link
             href="/about"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
+            aria-current={isAboutActive ? 'page' : undefined}
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isAboutActive ? 'text-[#E8B95F] font-semibold' : 'text-[#C5CBD2] hover:text-[#F4F5F7]'
+            }`}
           >
             About
           </Link>
-          <Link
-            href="/founder"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-sky-500/10"
+        </nav>
+
+        {/* Right Controls: Search Circle, Notification Bell Circle, Profile Circle */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            aria-expanded={searchOpen}
+            aria-controls="nav-search-drawer"
+            aria-label="Search platform tools and documentation"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[rgba(20,29,40,0.72)] hover:bg-[rgba(28,40,54,0.92)] border border-[rgba(232,185,95,0.35)] hover:border-[#E8B95F] flex items-center justify-center text-[#F4F5F7] transition-all"
           >
-            Founder (Elliot PXT sec26)
-          </Link>
+            <Search className="w-4 h-4" aria-hidden="true" />
+          </button>
+
           <Link
-            href="/governance"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
+            href="/alerts"
+            aria-label="Security notifications and alerts"
+            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[rgba(20,29,40,0.72)] hover:bg-[rgba(28,40,54,0.92)] border border-[rgba(232,185,95,0.35)] hover:border-[#E8B95F] flex items-center justify-center text-[#F4F5F7] transition-all"
           >
-            Governance
+            <Bell className="w-4 h-4" aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-[#E8B95F] shadow-[0_0_8px_rgba(232,185,95,0.9)]"
+            />
           </Link>
-          <Link
-            href="/transparency"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
+
+          <UserNavMenu />
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+            className="lg:hidden w-9 h-9 rounded-full bg-[rgba(20,29,40,0.78)] border border-[rgba(232,185,95,0.38)] flex items-center justify-center text-[#F4F5F7]"
           >
-            Transparency
+            {mobileOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable Search Bar */}
+      {searchOpen && (
+        <div
+          id="nav-search-drawer"
+          className="border-t border-[rgba(232,185,95,0.22)] bg-[rgba(7,17,28,0.96)] backdrop-blur-2xl px-4 py-3 animate-fadeIn"
+        >
+          <div className="max-w-3xl mx-auto">
+            <form onSubmit={handleSearchSubmit} className="relative flex items-center gap-2">
+              <label htmlFor="nav-site-search" className="visually-hidden">
+                Search XTRACY tools, intelligence engines, and guides
+              </label>
+              <input
+                ref={searchInputRef}
+                id="nav-site-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Scam Check, PhishLens, DNS Intel, Safe Vault, Founder..."
+                className="w-full py-2.5 pl-4 pr-24 rounded-xl bg-[#111923] border border-[rgba(232,185,95,0.35)] text-[#F4F5F7] placeholder-[#8E99A7] text-xs focus:outline-none focus:border-[#E8B95F]"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#F3D184] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-xs"
+              >
+                Search
+              </button>
+            </form>
+
+            {searchResults.length > 0 && (
+              <ul className="mt-2 divide-y divide-[rgba(232,185,95,0.12)] rounded-xl bg-[#111923] border border-[rgba(232,185,95,0.25)] max-h-60 overflow-y-auto">
+                {searchResults.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex items-center justify-between px-3.5 py-2.5 hover:bg-[rgba(232,185,95,0.1)] text-xs transition-colors"
+                    >
+                      <div>
+                        <strong className="text-[#F4F5F7] block">{item.title}</strong>
+                        <span className="text-[11px] text-[#C5CBD2]">{item.snippet}</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#E8B95F] px-2 py-0.5 rounded border border-[rgba(232,185,95,0.3)] shrink-0 ml-2">
+                        {item.category}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden border-t border-[rgba(232,185,95,0.25)] bg-[rgba(7,17,28,0.97)] backdrop-blur-2xl p-4 flex flex-col gap-1.5 max-h-[82dvh] overflow-y-auto animate-fadeIn"
+        >
+          <Link href="/" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Home
           </Link>
-          <Link
-            href="/intellectual-property"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
+          <Link href="/nexus" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#E8B95F] hover:bg-[rgba(232,185,95,0.1)]">
+            Open Security Console (NEXUS)
+          </Link>
+          <Link href="/scam-check" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Scam Check
+          </Link>
+          <Link href="/tools/phishlens" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            PhishLens
+          </Link>
+          <Link href="/safe-vault" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Evidence Vault
+          </Link>
+          <Link href="/tools" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Explore Platform (All Security Tools)
+          </Link>
+          <Link href="/intelligence" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Research &amp; Threat Intelligence
+          </Link>
+          <Link href="/learning" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Resources &amp; Knowledge Base
+          </Link>
+          <Link href="/global-safety" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            Global Safety Network
+          </Link>
+          <Link href="/about" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.1)]">
+            About &amp; Governance
+          </Link>
+          <Link href="/founder" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-xl text-xs font-semibold text-[#E8B95F] hover:bg-[rgba(232,185,95,0.1)]">
+            Founder — Elliot PXT sec26
+          </Link>
+          <button
+            type="button"
+            onClick={handleQuickExit}
+            className="mt-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-red-950/60 border border-red-800 text-red-200 flex items-center gap-2"
           >
-            Intellectual Property
-          </Link>
-          <Link
-            href="/ownership"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
-          >
-            Ownership Record
-          </Link>
-          <Link
-            href="/legal"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
-          >
-            Legal &amp; Policy
-          </Link>
-          <Link
-            href="/press"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:bg-sky-500/10"
-          >
-            Press Kit
-          </Link>
+            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Quick Exit</span>
+          </button>
         </div>
       )}
     </header>

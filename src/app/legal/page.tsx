@@ -35,7 +35,7 @@ export default function LegalPage() {
             </h1>
             <Badge type="productStatus" value="LEGAL DISCLOSURE" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -130,7 +130,7 @@ export default function LegalPage() {
         </Link>
         <Link
           href="/governance"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-sky-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Security Governance →
         </Link>

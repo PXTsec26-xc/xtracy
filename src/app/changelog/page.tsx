@@ -61,10 +61,10 @@ export default function ChangelogPage() {
 
       <div className="flex flex-col gap-6">
         {releases.map((rel) => (
-          <GlassCard key={rel.version} className="p-6 border-brand-blue/30 flex flex-col gap-4">
+          <GlassCard key={rel.version} className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-gray-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-xl bg-brand-blue text-white font-black text-xs">
+                <span className="px-3 py-1 rounded-xl bg-[#E8B95F] text-[#07111C] font-black text-xs">
                   {rel.version}
                 </span>
                 <h3 className="text-base font-bold text-white">{rel.title}</h3>

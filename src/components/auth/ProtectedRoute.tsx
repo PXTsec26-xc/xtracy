@@ -29,7 +29,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   if (!isAuthenticated) {
     return (
       <div className="max-w-xl mx-auto py-12 px-4 animate-fadeIn">
-        <GlassCard className="p-8 border-brand-blue/30 text-center flex flex-col items-center gap-6 shadow-2xl">
+        <GlassCard className="p-8 border-[#E8B95F]/35 text-center flex flex-col items-center gap-6 shadow-2xl">
           <div className="w-16 h-16 rounded-2xl bg-brand-blue/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan shadow-glowBlue">
             <Lock className="w-8 h-8" />
           </div>
@@ -44,7 +44,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
             <Link
               href="/login"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-xs shadow-glowBlue hover:scale-105 transition-all"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-xs shadow-glowBlue hover:scale-105 transition-all"
             >
               Sign In Now
             </Link>

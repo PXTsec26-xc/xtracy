@@ -39,7 +39,7 @@ export default function PrivacyScoreToolPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <GlassCard className="p-6 border-brand-blue/40 flex flex-col items-center justify-center text-center gap-3">
+        <GlassCard className="p-6 border-[#E8B95F]/40 flex flex-col items-center justify-center text-center gap-3">
           <span className="text-xs font-bold text-gray-400 uppercase">Privacy Score</span>
           <span className="text-5xl font-black text-brand-cyan">{privacyScore}/100</span>
           <Badge type="risk" value={privacyScore > 75 ? 'LOW' : 'MEDIUM'} size="sm" />

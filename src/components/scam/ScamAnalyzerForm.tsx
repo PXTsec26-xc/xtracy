@@ -28,7 +28,7 @@ export const ScamAnalyzerForm: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <GlassCard className="p-6 border-brand-blue/30 shadow-2xl">
+      <GlassCard className="p-6 border-[#E8B95F]/35 shadow-2xl">
         <form onSubmit={handleAnalyze} className="flex flex-col gap-5">
           {/* Input Type Tabs */}
           <div className="flex flex-col gap-2">
@@ -41,7 +41,7 @@ export const ScamAnalyzerForm: React.FC = () => {
                 onClick={() => { setInputType('text'); setResult(null); }}
                 className={`flex items-center justify-center gap-2 p-3 rounded-xl text-xs font-bold transition-all ${
                   inputType === 'text'
-                    ? 'bg-brand-blue text-white shadow-glowBlue border border-brand-cyan'
+                    ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue border border-brand-cyan'
                     : 'bg-darkBg-panel/60 text-gray-400 border border-gray-800 hover:text-white'
                 }`}
               >
@@ -53,7 +53,7 @@ export const ScamAnalyzerForm: React.FC = () => {
                 onClick={() => { setInputType('url'); setResult(null); }}
                 className={`flex items-center justify-center gap-2 p-3 rounded-xl text-xs font-bold transition-all ${
                   inputType === 'url'
-                    ? 'bg-brand-blue text-white shadow-glowBlue border border-brand-cyan'
+                    ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue border border-brand-cyan'
                     : 'bg-darkBg-panel/60 text-gray-400 border border-gray-800 hover:text-white'
                 }`}
               >
@@ -65,7 +65,7 @@ export const ScamAnalyzerForm: React.FC = () => {
                 onClick={() => { setInputType('email'); setResult(null); }}
                 className={`flex items-center justify-center gap-2 p-3 rounded-xl text-xs font-bold transition-all ${
                   inputType === 'email'
-                    ? 'bg-brand-blue text-white shadow-glowBlue border border-brand-cyan'
+                    ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue border border-brand-cyan'
                     : 'bg-darkBg-panel/60 text-gray-400 border border-gray-800 hover:text-white'
                 }`}
               >
@@ -104,7 +104,7 @@ export const ScamAnalyzerForm: React.FC = () => {
             <button
               type="submit"
               disabled={isAnalyzing || !content.trim()}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-sm shadow-glowBlue hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-sm shadow-glowBlue hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               <Search className="w-4 h-4" />
               <span>{isAnalyzing ? 'Analyzing Pattern...' : 'Run Scam Check'}</span>
@@ -115,7 +115,7 @@ export const ScamAnalyzerForm: React.FC = () => {
 
       {/* Analysis Results Display */}
       {result && (
-        <GlassCard className="p-6 border-brand-blue/40 shadow-2xl flex flex-col gap-6 animate-fadeIn">
+        <GlassCard className="p-6 border-[#E8B95F]/40 shadow-2xl flex flex-col gap-6 animate-fadeIn">
           {/* Result Header */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-800 pb-4">
             <div>

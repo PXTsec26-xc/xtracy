@@ -14,7 +14,7 @@ export const AuthModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <GlassCard className="max-w-md w-full p-6 flex flex-col gap-6 border-brand-blue/40 shadow-2xl text-center">
+      <GlassCard className="max-w-md w-full p-6 flex flex-col gap-6 border-[#E8B95F]/40 shadow-2xl text-center">
         <div className="flex items-center justify-between border-b border-gray-800 pb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-brand-cyan" />
@@ -43,7 +43,7 @@ export const AuthModal: React.FC = () => {
           <Link
             href="/login"
             onClick={closeAuthModal}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold text-xs shadow-glowBlue hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold text-xs shadow-glowBlue hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
           >
             <LogIn className="w-4 h-4" />
             <span>Sign In To Existing Account</span>

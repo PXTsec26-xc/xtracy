@@ -55,7 +55,7 @@ export default function CommunityFeedPage() {
 
         <Link
           href="/submit-threat"
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2 shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Report New Threat</span>
@@ -101,7 +101,7 @@ export default function CommunityFeedPage() {
                   }`}>
                     {item.status === 'VERIFIED' ? '● VERIFIED REPORT' : '● PENDING VERIFICATION'}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 text-[10px] font-bold border border-purple-800">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#141D28] text-[#F5D799] text-[10px] font-bold border border-[#E8B95F]/35">
                     {item.category}
                   </span>
                 </div>

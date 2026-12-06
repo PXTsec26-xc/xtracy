@@ -55,7 +55,7 @@ export default function CommandCenterDashboardPage() {
 
         <GlassCard className="p-4 border-gray-800 flex flex-col gap-2">
           <span className="text-gray-400 text-[10px]">Storage Posture</span>
-          <strong className="text-2xl font-black text-cyan-300">CLIENT + EPHEMERAL</strong>
+          <strong className="text-2xl font-black text-[#F5D799]">CLIENT + EPHEMERAL</strong>
           <span className="text-[10px] text-gray-400">Local Browser Vault &amp; Runtime Memory</span>
         </GlassCard>
 

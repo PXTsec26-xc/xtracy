@@ -125,7 +125,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ report, onClose }) => 
 
             <button
               onClick={handleExportJson}
-              className="px-3 py-2 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-bold text-xs flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-bold text-xs flex items-center gap-1.5 transition-all"
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">Export JSON</span>
@@ -180,7 +180,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ report, onClose }) => 
               <div key={idx} className="p-4 rounded-xl bg-darkBg-panel border border-gray-800 flex flex-col gap-1">
                 <div className="flex items-center justify-between">
                   <strong className="text-white font-bold">{f.name}</strong>
-                  <span className="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-mono text-[10px]">
+                  <span className="px-2 py-0.5 rounded bg-[#141D28] text-[#F5D799] font-mono text-[10px]">
                     +{f.points} PTS ({f.source})
                   </span>
                 </div>
@@ -199,7 +199,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ report, onClose }) => 
 
           <div className="flex items-center justify-between text-[11px]">
             <span className="text-gray-400">Privacy Mode:</span>
-            <span className="text-cyan-300 font-bold">{report.privacyMode}</span>
+            <span className="text-[#F5D799] font-bold">{report.privacyMode}</span>
           </div>
 
           <p className="text-[10px] text-gray-500 italic border-t border-gray-800 pt-2 leading-relaxed">

@@ -127,7 +127,7 @@ export default function EncoderDecoderPage() {
               onClick={() => setMode(m)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 mode === m
-                  ? 'bg-brand-cyan text-black shadow-glowCyan'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-glowCyan'
                   : 'bg-darkBg-panel text-gray-300 hover:bg-gray-800'
               }`}
             >
@@ -142,7 +142,7 @@ export default function EncoderDecoderPage() {
             <button
               onClick={() => setOperation('ENCODE')}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                operation === 'ENCODE' ? 'bg-brand-blue text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                operation === 'ENCODE' ? 'bg-[#E8B95F] text-[#07111C] shadow-sm' : 'text-gray-400 hover:text-white'
               }`}
             >
               Encode
@@ -150,7 +150,7 @@ export default function EncoderDecoderPage() {
             <button
               onClick={() => setOperation('DECODE')}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                operation === 'DECODE' ? 'bg-brand-blue text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                operation === 'DECODE' ? 'bg-[#E8B95F] text-[#07111C] shadow-sm' : 'text-gray-400 hover:text-white'
               }`}
             >
               Decode
@@ -172,7 +172,7 @@ export default function EncoderDecoderPage() {
       {/* Input / Output Workspace */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Input Card */}
-        <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-3">
+        <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-2">
               <FileText className="w-4 h-4 text-brand-cyan" />

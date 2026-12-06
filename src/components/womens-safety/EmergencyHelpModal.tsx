@@ -183,12 +183,12 @@ export const EmergencyHelpModal: React.FC<{ onClose: () => void }> = ({ onClose 
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase text-purple-400 tracking-wider mb-2">
+                <h4 className="text-xs font-bold uppercase text-[#E8B95F] tracking-wider mb-2">
                   Trusted Official Helplines & Resources
                 </h4>
                 <div className="flex flex-col gap-2">
                   {activeSituation.contacts.map((c, i) => (
-                    <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-purple-950/30 border border-purple-800/40 text-xs text-purple-200">
+                    <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-[#141D28]/30 border border-[#E8B95F]/30 text-xs text-[#F4F5F7]">
                       <div>
                         <strong className="text-white">{c.name}: </strong>
                         <span>{c.detail}</span>

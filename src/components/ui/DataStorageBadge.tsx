@@ -13,8 +13,8 @@ export const DataStorageBadge: React.FC<DataStorageBadgeProps> = ({
   className = '',
   showText = true,
 }) => {
-  let style = 'bg-cyan-950/80 text-cyan-400 border-cyan-800/80';
-  let dotColor = 'bg-cyan-400';
+  let style = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/35';
+  let dotColor = 'bg-[#E8B95F]';
   let Icon = Laptop;
   let label = 'LOCAL STORAGE';
 

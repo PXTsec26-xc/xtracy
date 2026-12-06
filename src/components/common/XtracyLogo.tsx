@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PxtCrest } from '@/components/common/PxtCrest';
 
 interface XtracyLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?: 'full' | 'symbol' | 'auto';
+  variant?: 'hq' | 'full' | 'symbol' | 'auto';
   showSubtitle?: boolean;
   className?: string;
   priority?: boolean;
@@ -12,12 +13,11 @@ interface XtracyLogoProps {
 
 export const XtracyLogo: React.FC<XtracyLogoProps> = ({
   size = 'md',
-  variant = 'auto',
+  variant = 'hq',
   showSubtitle = true,
   className = '',
   priority = false,
 }) => {
-  // Original logo aspect ratio is 1024 x 341 (~3.003 : 1)
   const fullDimensions = {
     xs: { width: 108, height: 36 },
     sm: { width: 126, height: 42 },
@@ -37,11 +37,36 @@ export const XtracyLogo: React.FC<XtracyLogoProps> = ({
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2 group transition-transform duration-300 hover:scale-[1.02] focus:outline-none ${className}`}
-      aria-label="XTRACY — Cybersecurity Intelligence Platform"
+      className={`inline-flex items-center gap-2.5 group transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-none rounded-lg ${className}`}
+      aria-label="PXT SEC26 — PHANTOMXTRACE / XTRACY 2.0 Home"
     >
+      {variant === 'hq' && (
+        <div className="flex items-center gap-2.5">
+          <PxtCrest
+            className={
+              size === 'xs'
+                ? 'w-7 h-5 shrink-0'
+                : size === 'sm'
+                ? 'w-10 h-7 shrink-0'
+                : 'w-12 h-8 shrink-0'
+            }
+            decorative={true}
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-display italic font-extrabold tracking-wide text-sm sm:text-base bg-gradient-to-r from-[#F4F5F7] via-[#F3D184] to-[#E8B95F] bg-clip-text text-transparent">
+              PXT SEC26
+            </span>
+            {showSubtitle && (
+              <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.26em] text-[#C5CBD2] uppercase mt-0.5">
+                PHANTOMXTRACE
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
       {variant === 'symbol' && (
-        <div className="relative shrink-0 overflow-hidden rounded-xl">
+        <div className="relative shrink-0 overflow-hidden rounded-xl border border-[#E8B95F]/30">
           <Image
             src="/brand/xtracy-symbol.png"
             alt="XTRACY Shield Symbol"
@@ -60,7 +85,7 @@ export const XtracyLogo: React.FC<XtracyLogoProps> = ({
             alt="XTRACY Cybersecurity Intelligence Platform"
             width={fullDimensions[size].width}
             height={fullDimensions[size].height}
-            className="object-contain drop-shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+            className="object-contain drop-shadow-[0_0_15px_rgba(232,185,95,0.22)]"
             priority={priority}
           />
         </div>
@@ -68,7 +93,6 @@ export const XtracyLogo: React.FC<XtracyLogoProps> = ({
 
       {variant === 'auto' && (
         <>
-          {/* Mobile view: standalone shield symbol */}
           <div className="block sm:hidden relative shrink-0">
             <Image
               src="/brand/xtracy-symbol.png"
@@ -79,15 +103,13 @@ export const XtracyLogo: React.FC<XtracyLogoProps> = ({
               priority={priority}
             />
           </div>
-
-          {/* Tablet & Desktop view: full horizontal logo */}
           <div className="hidden sm:block relative shrink-0">
             <Image
               src="/brand/xtracy-logo.png"
               alt="XTRACY Cybersecurity Intelligence Platform"
               width={fullDimensions[size].width}
               height={fullDimensions[size].height}
-              className="object-contain drop-shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+              className="object-contain drop-shadow-[0_0_15px_rgba(232,185,95,0.22)]"
               priority={priority}
             />
           </div>

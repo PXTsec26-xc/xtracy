@@ -132,7 +132,7 @@ export default function ReportGeneratorPage() {
           </button>
           <button
             onClick={handlePrint}
-            className="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-bold text-xs flex items-center gap-1.5 shadow-glowBlue transition-all"
+            className="px-4 py-2 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-bold text-xs flex items-center gap-1.5 shadow-glowBlue transition-all"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Report</span>
@@ -141,7 +141,7 @@ export default function ReportGeneratorPage() {
       </div>
 
       {/* Report Metadata Configuration */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <h2 className="text-xs font-bold text-white uppercase tracking-wider">
           Audit Report Metadata
         </h2>
@@ -197,7 +197,7 @@ export default function ReportGeneratorPage() {
           </h2>
           <button
             onClick={addFinding}
-            className="px-3.5 py-1.5 rounded-xl bg-brand-cyan text-black font-extrabold text-xs flex items-center gap-1 hover:scale-105 transition-all shadow-glowCyan"
+            className="px-3.5 py-1.5 rounded-xl bg-[#E8B95F] text-[#07111C] font-extrabold text-xs flex items-center gap-1 hover:scale-105 transition-all shadow-glowCyan"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Finding</span>

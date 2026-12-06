@@ -44,7 +44,7 @@ export const ReadingModeToggle: React.FC<ReadingModeToggleProps> = ({
             onClick={() => onSelectMode(mode)}
             className={`flex flex-col items-center justify-center p-2.5 rounded-lg text-center transition-all ${
               active
-                ? 'bg-gradient-to-r from-brand-blue/30 to-brand-violet/30 border border-brand-blue/40 text-white shadow-glowBlue font-semibold'
+                ? 'bg-gradient-to-r from-[#E8B95F]/25 to-[#C99A43]/20 border border-[#E8B95F]/40 text-white shadow-glowBlue font-semibold'
                 : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/40'
             }`}
           >

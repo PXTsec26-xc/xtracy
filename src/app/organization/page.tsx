@@ -49,7 +49,7 @@ export default function OrganizationPage() {
 
         {org && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <GlassCard className="p-6 border-brand-blue/30 flex flex-col justify-between gap-4">
+            <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <span className="text-[10px] text-brand-cyan uppercase font-mono font-bold">
                   {org.isolatedTenantId}

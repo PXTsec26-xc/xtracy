@@ -52,7 +52,7 @@ export default function PrivacyFootprintPanelPage() {
                 <p className="text-gray-400 text-xs">{flow.desc}</p>
               </div>
 
-              <span className="px-3 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono font-bold text-[11px] shrink-0 self-start sm:self-center">
+              <span className="px-3 py-1 rounded-full bg-[#141D28] text-[#F5D799] border border-[#E8B95F]/35 font-mono font-bold text-[11px] shrink-0 self-start sm:self-center">
                 {flow.status}
               </span>
             </div>
@@ -88,7 +88,7 @@ export default function PrivacyFootprintPanelPage() {
       </div>
 
       {/* Link to Privacy Control Center */}
-      <GlassCard className="p-6 border-brand-blue/30 flex items-center justify-between">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex items-center justify-between">
         <div className="flex flex-col gap-1 text-xs">
           <strong className="text-white text-sm">Need to export or delete your local account data?</strong>
           <span className="text-gray-400">Manage machine-readable JSON data packages and account data deletion.</span>
@@ -96,7 +96,7 @@ export default function PrivacyFootprintPanelPage() {
 
         <Link
           href="/privacy-control"
-          className="px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
+          className="px-6 py-2.5 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
         >
           <span>Open Privacy Controls</span>
           <ArrowRight className="w-4 h-4" />

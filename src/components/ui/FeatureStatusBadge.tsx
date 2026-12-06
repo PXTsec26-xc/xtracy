@@ -15,14 +15,14 @@ export const FeatureStatusBadge: React.FC<FeatureStatusBadgeProps> = ({
   label,
   size = 'sm',
 }) => {
-  let styles = 'bg-cyan-950/80 border-cyan-800 text-cyan-300';
+  let styles = 'bg-[#141D28] border-[#E8B95F]/35 text-[#F5D799]';
   let defaultLabel = 'LOCAL';
 
   if (status === 'LIVE') {
     styles = 'bg-emerald-950/80 border-emerald-800 text-emerald-300';
     defaultLabel = 'LIVE';
   } else if (status === 'LOCAL') {
-    styles = 'bg-cyan-950/80 border-cyan-800 text-cyan-300';
+    styles = 'bg-[#141D28] border-[#E8B95F]/35 text-[#F5D799]';
     defaultLabel = 'LOCAL';
   } else if (status === 'REQUIRES_API') {
     styles = 'bg-amber-950/80 border-amber-800 text-amber-300';

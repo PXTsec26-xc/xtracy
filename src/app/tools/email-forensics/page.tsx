@@ -57,7 +57,7 @@ export default function EmailForensicsToolPage() {
       </div>
 
       {/* Input Form */}
-      <GlassCard className="p-6 border-brand-blue/30 shadow-2xl flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-4">
         <form onSubmit={handleAnalyze} className="flex flex-col gap-4 text-xs">
           <label className="font-bold text-gray-300">Paste Raw Email Headers:</label>
           <textarea
@@ -72,7 +72,7 @@ export default function EmailForensicsToolPage() {
           <button
             type="submit"
             disabled={loading}
-            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
           >
             <Mail className="w-4 h-4" />
             <span>{loading ? 'Parsing Headers...' : 'Run Header Forensics'}</span>

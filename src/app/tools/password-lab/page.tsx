@@ -269,10 +269,10 @@ export default function PasswordLabToolPage() {
               </div>
 
               <div className="p-4 rounded-xl bg-darkBg-panel border border-gray-800 flex items-start gap-3">
-                <Cpu className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+                <Cpu className="w-5 h-5 text-[#E8B95F] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white text-xs block font-bold">Offline GPU Cluster (100 Billion/s)</strong>
-                  <span className="text-xs text-purple-300 font-semibold">{stats.offlineCrackTime}</span>
+                  <span className="text-xs text-[#F5D799] font-semibold">{stats.offlineCrackTime}</span>
                 </div>
               </div>
             </div>

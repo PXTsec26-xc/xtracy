@@ -32,10 +32,10 @@ export const Badge: React.FC<BadgeProps> = ({
     colorStyle = 'bg-emerald-950/70 text-emerald-400 border-emerald-800/60';
     Icon = CheckCircle2;
   } else if (valStr === 'DEMO DATA' || valStr === 'DEMO') {
-    colorStyle = 'bg-sky-950/70 text-sky-400 border-sky-800/60';
+    colorStyle = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/40';
     Icon = ShieldCheck;
   } else if (valStr === 'LOCAL ONLY') {
-    colorStyle = 'bg-purple-950/70 text-purple-400 border-purple-800/60';
+    colorStyle = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/35';
     Icon = Info;
   }
 

@@ -55,7 +55,7 @@ export default function ProfilePage() {
 
         <form onSubmit={handleSave} className="flex flex-col gap-6">
           {/* Account Details */}
-          <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+          <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan">
               Account Overview
             </h3>
@@ -73,7 +73,7 @@ export default function ProfilePage() {
           </GlassCard>
 
           {/* Archetype Selector */}
-          <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+          <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan">
               Select Security Archetype
             </h3>
@@ -105,7 +105,7 @@ export default function ProfilePage() {
           {/* Save Button */}
           <button
             type="submit"
-            className="self-end px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+            className="self-end px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
           >
             <Save className="w-4 h-4" />
             <span>Save Profile Settings</span>

@@ -26,7 +26,7 @@ export const ThemeSwitcher: React.FC = () => {
               active
                 ? m === 'emergency'
                   ? 'bg-red-600 text-white font-bold shadow-md shadow-red-950/50'
-                  : 'bg-brand-blue/20 text-brand-cyan border border-brand-blue/30 font-semibold shadow-sm'
+                  : 'bg-brand-blue/20 text-brand-cyan border border-[#E8B95F]/35 font-semibold shadow-sm'
                 : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/50'
             }`}
             title={`Switch to ${label} mode`}

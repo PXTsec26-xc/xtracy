@@ -115,7 +115,7 @@ export default function PrivacyControlCenterPage() {
         </div>
 
         {/* Data Handling Transparency Matrix */}
-        <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+        <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-brand-cyan flex items-center gap-2">
             <Database className="w-4 h-4" /> Transparent Data Processing Matrix
           </h2>

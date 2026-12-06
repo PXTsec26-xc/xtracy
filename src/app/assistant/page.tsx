@@ -63,7 +63,7 @@ export default function AssistantPage() {
                 onClick={() => setMode(m)}
                 className={`px-3 py-1 rounded-xl border text-[11px] font-bold transition-all ${
                   mode === m
-                    ? 'bg-brand-cyan text-black border-brand-cyan font-extrabold'
+                    ? 'bg-[#E8B95F] text-[#07111C] border-brand-cyan font-extrabold'
                     : 'bg-darkBg-panel text-gray-400 border-gray-800 hover:text-white'
                 }`}
               >
@@ -91,7 +91,7 @@ export default function AssistantPage() {
             <button
               type="submit"
               disabled={loading || !prompt.trim()}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+              className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
             >
               <Send className="w-4 h-4" />
               <span>{loading ? 'Processing Query...' : 'Ask Copilot'}</span>
@@ -111,7 +111,7 @@ export default function AssistantPage() {
                   ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                   : response.label === 'UNKNOWN'
                   ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                  : 'bg-sky-950 text-sky-300 border border-sky-800'
+                  : 'bg-[#141D28] text-[#F5D799] border border-[#E8B95F]/35'
               }`}>
                 {response.label || 'SUPPORTED INFERENCE'}
               </span>

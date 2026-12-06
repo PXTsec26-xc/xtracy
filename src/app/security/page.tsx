@@ -73,7 +73,7 @@ export default function SecurityDisclosurePage() {
       </div>
 
       {/* Guidelines Card */}
-      <GlassCard className="p-8 border-brand-blue/30 flex flex-col gap-6 text-xs leading-relaxed text-gray-300">
+      <GlassCard className="p-8 border-[#E8B95F]/35 flex flex-col gap-6 text-xs leading-relaxed text-gray-300">
         <div>
           <h2 className="text-lg font-bold text-white mb-2">Our Commitment</h2>
           <p>
@@ -196,7 +196,7 @@ export default function SecurityDisclosurePage() {
             <button
               type="submit"
               disabled={submitting}
-              className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:brightness-110 transition-all flex items-center gap-2 disabled:opacity-60"
+              className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:brightness-110 transition-all flex items-center gap-2 disabled:opacity-60"
             >
               <Bug className="w-4 h-4" />
               <span>{submitting ? 'Submitting Report...' : 'Submit Security Disclosure'}</span>

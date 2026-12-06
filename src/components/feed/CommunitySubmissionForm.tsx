@@ -49,7 +49,7 @@ export const CommunitySubmissionForm: React.FC = () => {
   };
 
   return (
-    <GlassCard className="p-6 border-brand-blue/30 shadow-2xl flex flex-col gap-6">
+    <GlassCard className="p-6 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-6">
       <div className="flex items-center justify-between border-b border-gray-800 pb-3">
         <div className="flex items-center gap-2">
           <ShieldAlert className="w-5 h-5 text-amber-400" />
@@ -140,7 +140,7 @@ export const CommunitySubmissionForm: React.FC = () => {
         <button
           type="submit"
           disabled={isLoading}
-          className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+          className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
         >
           <Send className="w-4 h-4" />
           <span>{isLoading ? 'Submitting & Analyzing...' : 'Submit Threat Report'}</span>

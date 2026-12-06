@@ -86,7 +86,7 @@ export default function SecurityPostureToolPage() {
           <button
             type="submit"
             disabled={loading || !authorized}
-            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all disabled:opacity-50 flex items-center gap-2"
+            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all disabled:opacity-50 flex items-center gap-2"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>{loading ? 'Performing Posture Analysis...' : 'Run Security Posture Assessment'}</span>

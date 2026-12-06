@@ -225,7 +225,7 @@ export default function SimulatorToolPage() {
           <h2 className="text-base font-bold text-white">
             {currentScenario + 1}. {scenario.title}
           </h2>
-          <span className="px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 text-[10px] font-bold border border-purple-800">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#141D28] text-[#F5D799] text-[10px] font-bold border border-[#E8B95F]/35">
             {scenario.category}
           </span>
         </div>
@@ -277,7 +277,7 @@ export default function SimulatorToolPage() {
           <button
             type="button"
             onClick={() => setCurrentScenario(currentScenario + 1)}
-            className="self-end px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5"
+            className="self-end px-6 py-2.5 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5"
           >
             <span>Next Scenario</span>
             <ArrowRight className="w-4 h-4" />

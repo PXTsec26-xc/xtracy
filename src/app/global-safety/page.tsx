@@ -180,13 +180,13 @@ function GlobalSafetyContent() {
               dialableCyber ? (
                 <a
                   href={`tel:${dialableCyber}`}
-                  className="px-3 py-1.5 rounded-lg bg-sky-950 hover:bg-sky-900 border border-sky-700 text-sky-200 font-bold text-xs flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                  className="px-3 py-1.5 rounded-lg bg-[#141D28] hover:bg-[#1A2432] border border-[#E8B95F]/40 text-[#F4F5F7] font-bold text-xs flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Cyber Hotline: {selectedProfile.dedicatedCyberHotline}</span>
                 </a>
               ) : (
-                <span className="px-3 py-1.5 rounded-lg bg-sky-950/60 border border-sky-800 text-sky-200 font-semibold text-xs">
+                <span className="px-3 py-1.5 rounded-lg bg-[#141D28] border border-[#E8B95F]/35 text-[#F4F5F7] font-semibold text-xs">
                   {selectedProfile.dedicatedCyberHotline}
                 </span>
               )
@@ -211,7 +211,7 @@ function GlobalSafetyContent() {
           onClick={() => setActiveTab('directory')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
             activeTab === 'directory'
-              ? 'bg-brand-blue text-white shadow-glowBlue'
+              ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
               : 'bg-darkBg-card text-gray-300 border border-gray-800 hover:text-white'
           }`}
         >
@@ -226,7 +226,7 @@ function GlobalSafetyContent() {
           onClick={() => setActiveTab('playbooks')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
             activeTab === 'playbooks'
-              ? 'bg-brand-blue text-white shadow-glowBlue'
+              ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
               : 'bg-darkBg-card text-gray-300 border border-gray-800 hover:text-white'
           }`}
         >
@@ -241,7 +241,7 @@ function GlobalSafetyContent() {
           onClick={() => setActiveTab('travelers')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
             activeTab === 'travelers'
-              ? 'bg-brand-blue text-white shadow-glowBlue'
+              ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
               : 'bg-darkBg-card text-gray-300 border border-gray-800 hover:text-white'
           }`}
         >
@@ -253,7 +253,7 @@ function GlobalSafetyContent() {
       {activeTab === 'directory' && (
         <>
           {/* Filter Controls */}
-          <GlassCard className="p-5 border-brand-blue/30 shadow-2xl flex flex-col gap-4">
+          <GlassCard className="p-5 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Search Box */}
               <div className="flex flex-col gap-1.5">
@@ -330,7 +330,7 @@ function GlobalSafetyContent() {
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-wide transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
                     categoryFilter === cat.id
-                      ? 'bg-brand-blue text-white shadow-glowBlue'
+                      ? 'bg-[#E8B95F] text-[#07111C] shadow-glowBlue'
                       : 'bg-darkBg-panel text-gray-300 hover:text-white border border-gray-800'
                   }`}
                 >
@@ -363,7 +363,7 @@ function GlobalSafetyContent() {
                   setCountryCode('GLOBAL');
                   setRegionFilter('ALL');
                 }}
-                className="px-4 py-2 rounded-lg bg-brand-blue text-white font-bold text-xs"
+                className="px-4 py-2 rounded-lg bg-[#E8B95F] text-[#07111C] font-bold text-xs"
               >
                 Reset All Filters
               </button>
@@ -466,7 +466,7 @@ function GlobalSafetyContent() {
                       ? 'bg-red-950 text-red-300 border border-red-800'
                       : playbook.urgency === 'HIGH'
                       ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                      : 'bg-sky-950 text-sky-300 border border-sky-800'
+                      : 'bg-[#141D28] text-[#F5D799] border border-[#E8B95F]/35'
                   }`}
                 >
                   {playbook.urgency}
@@ -521,7 +521,7 @@ function GlobalSafetyContent() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/evidencepulse"
-              className="px-4 py-2 rounded-xl bg-brand-blue text-white font-bold text-xs"
+              className="px-4 py-2 rounded-xl bg-[#E8B95F] text-[#07111C] font-bold text-xs"
             >
               Open Local Evidence Hashing
             </Link>

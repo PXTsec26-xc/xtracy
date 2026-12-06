@@ -144,7 +144,7 @@ export default function NexusWorkspacePage() {
       </div>
 
       {/* Main Start Case Form */}
-      <GlassCard className="p-6 border-brand-blue/40 shadow-2xl flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/40 shadow-2xl flex flex-col gap-4">
         <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-cyan flex items-center gap-2">
           <Plus className="w-4 h-4" /> Start New Case Dossier
         </h3>
@@ -192,7 +192,7 @@ export default function NexusWorkspacePage() {
           <button
             type="submit"
             disabled={loading}
-            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
+            className="self-end px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Analyzing Case...' : 'Initiate NEXUS Case'}</span>
@@ -282,7 +282,7 @@ export default function NexusWorkspacePage() {
 
               <Link
                 href={`/assistant?context=${encodeURIComponent(selectedCase.caseId)}`}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Ask XTRACY AI About This</span>
@@ -318,7 +318,7 @@ export default function NexusWorkspacePage() {
               navigator.clipboard.writeText(reportMarkdown);
               alert('Verification report copied to clipboard!');
             }}
-            className="self-end px-6 py-2 rounded-xl bg-brand-blue text-white font-bold text-xs shadow-glowBlue"
+            className="self-end px-6 py-2 rounded-xl bg-[#E8B95F] text-[#07111C] font-bold text-xs shadow-glowBlue"
           >
             Copy Report Text
           </button>

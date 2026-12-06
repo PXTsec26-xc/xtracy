@@ -204,7 +204,7 @@ export default function SecurityChecklistPage() {
                         ? 'bg-red-950 text-red-300'
                         : item.impact === 'HIGH'
                         ? 'bg-amber-950 text-amber-300'
-                        : 'bg-blue-950 text-blue-300'
+                        : 'bg-[#141D28] text-[#C5CBD2]'
                     }`}
                   >
                     {item.impact}

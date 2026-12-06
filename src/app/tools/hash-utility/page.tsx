@@ -91,7 +91,7 @@ export default function HashUtilityPage() {
 
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <GlassCard className="md:col-span-2 p-6 border-brand-blue/30 flex flex-col gap-4">
+        <GlassCard className="md:col-span-2 p-6 border-[#E8B95F]/35 flex flex-col gap-4">
           <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">
             Input Plaintext String:
           </label>
@@ -201,22 +201,22 @@ export default function HashUtilityPage() {
 
           {/* HMAC Result if secret provided */}
           {result?.hashes?.hmacSha256 && (
-            <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="p-3.5 rounded-xl bg-[#141D28]/60 border border-[#E8B95F]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex flex-col gap-1 overflow-hidden">
                 <div className="flex items-center gap-2">
-                  <strong className="text-purple-300 text-xs font-bold">HMAC-SHA256 (Keyed Hash)</strong>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-purple-900/60 text-purple-200 font-mono">
+                  <strong className="text-[#F5D799] text-xs font-bold">HMAC-SHA256 (Keyed Hash)</strong>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#1A2432] text-[#F4F5F7] font-mono">
                     256 bits
                   </span>
                 </div>
-                <code className="text-purple-200 font-mono text-xs break-all select-all">
+                <code className="text-[#F4F5F7] font-mono text-xs break-all select-all">
                   {result.hashes.hmacSha256}
                 </code>
               </div>
 
               <button
                 onClick={() => copyToClipboard(result.hashes.hmacSha256, 'hmac')}
-                className="p-2 rounded-lg bg-purple-900/40 hover:bg-purple-900 text-purple-300 hover:text-white shrink-0 self-end sm:self-center"
+                className="p-2 rounded-lg bg-[#1A2432] hover:bg-[#1A2432] text-[#F5D799] hover:text-white shrink-0 self-end sm:self-center"
               >
                 {copiedKey === 'hmac' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               </button>

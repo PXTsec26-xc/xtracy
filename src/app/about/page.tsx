@@ -58,7 +58,7 @@ export default function AboutPage() {
             </h1>
             <Badge type="productStatus" value="ABOUT PLATFORM" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -112,7 +112,7 @@ export default function AboutPage() {
         </GlassCard>
 
         <GlassCard className="p-6 border-gray-800 flex flex-col gap-3">
-          <div className="p-3 rounded-xl bg-darkBg-panel text-purple-400 border border-gray-800 w-fit">
+          <div className="p-3 rounded-xl bg-darkBg-panel text-[#E8B95F] border border-gray-800 w-fit">
             <Eye className="w-5 h-5" />
           </div>
           <strong className="text-base font-bold text-white">Independent Verification</strong>
@@ -126,7 +126,7 @@ export default function AboutPage() {
       <OfficialProjectInfo />
 
       {/* Meet the Founder Callout */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <User className="w-8 h-8 text-brand-cyan shrink-0" />
           <div className="flex flex-col gap-0.5 text-xs">
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
         <Link
           href="/founder"
-          className="px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
+          className="px-6 py-2.5 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
         >
           <span>Meet The Founder</span>
           <ArrowRight className="w-4 h-4" />
@@ -150,7 +150,7 @@ export default function AboutPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Link
           href="/governance"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-sky-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Governance →
         </Link>
@@ -168,7 +168,7 @@ export default function AboutPage() {
         </Link>
         <Link
           href="/intellectual-property"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-indigo-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Intellectual Property →
         </Link>

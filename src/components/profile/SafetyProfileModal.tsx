@@ -61,7 +61,7 @@ export const SafetyProfileModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <GlassCard className="max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-6 border-brand-blue/30 shadow-2xl">
+      <GlassCard className="max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-6 border-[#E8B95F]/35 shadow-2xl">
         {/* Modal Header */}
         <div className="flex items-start justify-between border-b border-gray-800 pb-4">
           <div className="flex items-center gap-3">
@@ -130,7 +130,7 @@ export const SafetyProfileModal: React.FC = () => {
                         onClick={() => toggleItem(key, opt)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                           isSelected
-                            ? 'bg-brand-blue text-white shadow-md shadow-brand-blue/30 border border-brand-cyan'
+                            ? 'bg-[#E8B95F] text-[#07111C] shadow-md shadow-brand-blue/30 border border-brand-cyan'
                             : 'bg-gray-900/80 text-gray-400 border border-gray-800 hover:text-gray-200'
                         }`}
                       >
@@ -152,7 +152,7 @@ export const SafetyProfileModal: React.FC = () => {
           </span>
           <button
             onClick={closeModal}
-            className="px-5 py-2 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold hover:shadow-glowBlue transition-all"
+            className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-bold hover:shadow-glowBlue transition-all"
           >
             Apply Profile & Close
           </button>

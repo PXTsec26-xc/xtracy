@@ -15,20 +15,20 @@ export async function POST(req: NextRequest) {
   const limited = enforceRateLimit(req, 'tools-ip-subnet', 40);
   if (limited) return limited;
 
-  const { data: body, error } = await parseBoundedJsonBody<{ input?: string }>(req, 16384);
+  const { data: body, error } = await parseBoundedJsonBody<{ input?: string; cidr?: string; ip?: string }>(req, 16384);
   if (error) return error;
 
   try {
-    const { input = '' } = body || {};
+    const rawInput = body?.input || body?.cidr || body?.ip || '';
 
-    if (!input || typeof input !== 'string') {
+    if (!rawInput || typeof rawInput !== 'string') {
       return createApiResponse({
         error: { code: 'BAD_REQUEST', message: 'IP address or CIDR notation is required (e.g. 192.168.1.5/24 or 8.8.8.8).' },
         status: 400,
       });
     }
 
-    const clean = input.trim();
+    const clean = rawInput.trim();
     let ipPart = clean;
     let cidrBits = 32;
 

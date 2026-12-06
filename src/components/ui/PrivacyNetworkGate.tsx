@@ -69,7 +69,7 @@ export const PrivacyNetworkGate: React.FC<PrivacyNetworkGateProps> = ({
           <button
             type="button"
             onClick={onConfirm}
-            className="px-6 py-2 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-1"
+            className="px-6 py-2 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-1"
           >
             <Check className="w-3.5 h-3.5" />
             <span>Continue & Send</span>

@@ -3,7 +3,7 @@ import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AuthModal } from '@/components/auth/AuthModal';
-import { GlobalSafetyBar } from '@/components/layout/GlobalSafetyBar';
+import { MainShell } from '@/components/layout/MainShell';
 import { SkipToContent } from '@/components/layout/SkipToContent';
 import { AccessibilityAnnouncer } from '@/components/layout/AccessibilityAnnouncer';
 
@@ -107,15 +107,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchema) }}
         />
       </head>
-      <body className="font-sans min-h-screen bg-darkBg text-gray-100 flex flex-col selection:bg-brand-cyan/30 selection:text-brand-cyan">
+      <body className="font-sans min-h-screen bg-[#07111C] text-[#F4F5F7] flex flex-col selection:bg-[#E8B95F]/30 selection:text-[#F5D799]">
         {/* Keyboard Accessibility Skip Link */}
         <SkipToContent />
 
         {/* Screen Reader ARIA Live Announcer */}
         <AccessibilityAnnouncer />
-
-        {/* Global Safety Bar */}
-        <GlobalSafetyBar />
 
         {/* Global Header Navigation */}
         <Navbar />
@@ -123,10 +120,8 @@ export default function RootLayout({
         {/* Guest Authentication Modal */}
         <AuthModal />
 
-        {/* Main Content Area */}
-        <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
-          {children}
-        </main>
+        {/* Adaptive Main Content Area */}
+        <MainShell>{children}</MainShell>
 
         {/* Global Footer */}
         <Footer />

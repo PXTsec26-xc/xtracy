@@ -121,7 +121,7 @@ export default function JwtInspectorPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-3">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-3">
         <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">
           Paste Encoded JSON Web Token:
         </label>
@@ -182,7 +182,7 @@ export default function JwtInspectorPage() {
             </GlassCard>
 
             <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+              <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -216,9 +216,9 @@ export default function JwtInspectorPage() {
             </GlassCard>
 
             {/* Payload (Claims) */}
-            <GlassCard className="p-6 border-purple-500/20 flex flex-col gap-3">
+            <GlassCard className="p-6 border-[#E8B95F]/20 flex flex-col gap-3">
               <div className="flex items-center justify-between border-b border-gray-800 pb-2.5">
-                <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#E8B95F] uppercase tracking-wider">
                   Decoded Payload (Claims & Data)
                 </span>
                 <button
@@ -229,7 +229,7 @@ export default function JwtInspectorPage() {
                   <span>{copiedKey === 'payload' ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <pre className="p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-xs font-mono text-purple-200 overflow-x-auto">
+              <pre className="p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 text-xs font-mono text-[#F4F5F7] overflow-x-auto">
                 {JSON.stringify(parsedJwt.payload, null, 2)}
               </pre>
             </GlassCard>

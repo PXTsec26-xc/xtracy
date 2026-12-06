@@ -155,7 +155,7 @@ export default function LearningPage() {
                 }}
                 className={`px-3 py-1.5 rounded-xl border whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan ${
                   selectedCategory === cat
-                    ? 'bg-brand-cyan text-black font-extrabold border-brand-cyan'
+                    ? 'bg-[#E8B95F] text-[#07111C] font-extrabold border-brand-cyan'
                     : 'bg-darkBg-panel text-gray-300 border-gray-800 hover:text-white'
                 }`}
               >

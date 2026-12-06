@@ -25,20 +25,20 @@ export const DataTrustBadge: React.FC<DataTrustBadgeProps> = ({
   let Icon = ShieldCheck;
 
   if (currentStatus === 'CACHED') {
-    colorStyle = 'bg-cyan-950/80 text-cyan-400 border-cyan-800/80';
-    dotColor = 'bg-cyan-400';
+    colorStyle = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/35';
+    dotColor = 'bg-[#E8B95F]';
     Icon = Database;
   } else if (currentStatus === 'FALLBACK') {
     colorStyle = 'bg-amber-950/80 text-amber-400 border-amber-800/80';
     dotColor = 'bg-amber-400';
     Icon = AlertCircle;
   } else if (currentStatus === 'DEMO') {
-    colorStyle = 'bg-sky-950/80 text-sky-400 border-sky-800/80';
-    dotColor = 'bg-sky-400';
+    colorStyle = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/35';
+    dotColor = 'bg-[#E8B95F]';
     Icon = Info;
   } else if (currentStatus === 'LOCAL') {
-    colorStyle = 'bg-teal-950/80 text-teal-400 border-teal-800/80';
-    dotColor = 'bg-teal-400';
+    colorStyle = 'bg-[#141D28] text-[#E8B95F] border-[#E8B95F]/35';
+    dotColor = 'bg-[#E8B95F]';
     Icon = ShieldCheck;
   }
 

@@ -127,7 +127,7 @@ export const AISecurityAssistant: React.FC = () => {
   ];
 
   return (
-    <GlassCard className="p-6 border-brand-blue/30 shadow-2xl flex flex-col gap-6 max-w-4xl mx-auto min-h-[620px] justify-between">
+    <GlassCard className="p-6 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-6 max-w-4xl mx-auto min-h-[620px] justify-between">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-4">
         <div className="flex items-center gap-3">
@@ -153,7 +153,7 @@ export const AISecurityAssistant: React.FC = () => {
               onClick={() => setReadingMode(mode)}
               className={`px-2.5 py-1 rounded-lg font-bold text-[10px] transition-all ${
                 readingMode === mode
-                  ? 'bg-brand-blue text-white shadow-sm'
+                  ? 'bg-[#E8B95F] text-[#07111C] shadow-sm'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -247,7 +247,7 @@ export const AISecurityAssistant: React.FC = () => {
         <button
           type="submit"
           disabled={isLoading || !inputQuery.trim()}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50"
         >
           <Send className="w-4 h-4" />
           <span className="hidden sm:inline">Ask AI</span>

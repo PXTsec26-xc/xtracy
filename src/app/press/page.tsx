@@ -60,7 +60,7 @@ export default function PressPage() {
             </h1>
             <Badge type="productStatus" value="MEDIA ASSETS" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -107,7 +107,7 @@ export default function PressPage() {
 
       {/* Brand Assets & Logo Specifications */}
       <GlassCard className="p-6 border-gray-800 flex flex-col gap-4">
-        <h3 className="text-base font-bold text-white flex items-center gap-2 text-sky-400">
+        <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
           <Shield className="w-5 h-5" /> Brand Identity &amp; Logo Assets
         </h3>
         <p className="text-xs text-gray-300 leading-relaxed">
@@ -124,7 +124,7 @@ export default function PressPage() {
       </GlassCard>
 
       {/* Press & Research Contact */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Mail className="w-7 h-7 text-brand-cyan shrink-0" />
           <div className="flex flex-col gap-0.5 text-xs">
@@ -138,7 +138,7 @@ export default function PressPage() {
           href="https://github.com/PXTsec26-xc/xtracy/issues"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-electric text-white font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
+          className="px-6 py-2.5 rounded-xl bg-[#E8B95F] hover:bg-[#F5D799] text-[#07111C] font-extrabold text-xs shadow-glowBlue transition-all flex items-center gap-1.5 shrink-0"
         >
           <span>Open Inquiry</span>
           <ExternalLink className="w-4 h-4" />

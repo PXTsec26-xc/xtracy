@@ -374,7 +374,7 @@ export default function ToolsHubPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <GlassCard className="p-4 border-brand-blue/30 flex flex-col gap-3">
+      <GlassCard className="p-4 border-[#E8B95F]/35 flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
             <label htmlFor="tools-search-input" className="sr-only">

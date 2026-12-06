@@ -7,13 +7,14 @@ export async function POST(req: NextRequest) {
   const limited = enforceRateLimit(req, 'tools-phishlens', 40);
   if (limited) return limited;
 
-  const { data: body, error } = await parseBoundedJsonBody<{ content?: string }>(req, 65536);
+  const { data: body, error } = await parseBoundedJsonBody<{ content?: string; rawText?: string; text?: string }>(req, 65536);
   if (error) return error;
 
   try {
-    const { content = '' } = body || {};
+    const raw = body?.content || body?.rawText || body?.text || '';
+    const content = typeof raw === 'string' ? raw.trim() : '';
 
-    if (!content || typeof content !== 'string' || content.trim().length === 0) {
+    if (!content) {
       return createApiResponse({
         error: { code: 'BAD_REQUEST', message: 'Content string is required for PhishLens analysis.' },
         status: 400,

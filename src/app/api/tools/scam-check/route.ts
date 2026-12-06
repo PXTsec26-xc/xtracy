@@ -7,13 +7,16 @@ export async function POST(req: NextRequest) {
   const limited = enforceRateLimit(req, 'tools-scam-check', 40);
   if (limited) return limited;
 
-  const { data: body, error } = await parseBoundedJsonBody<{ targetType?: any; content?: string; privateMode?: boolean }>(req, 65536);
+  const { data: body, error } = await parseBoundedJsonBody<{ targetType?: any; content?: string; input?: string; privateMode?: boolean }>(req, 65536);
   if (error) return error;
 
   try {
-    const { targetType = 'URL', content = '', privateMode = false } = body || {};
+    const rawContent = body?.content || body?.input || '';
+    const content = typeof rawContent === 'string' ? rawContent.trim() : '';
+    const targetType = body?.targetType || (content.startsWith('http://') || content.startsWith('https://') ? 'URL' : 'MESSAGE');
+    const privateMode = body?.privateMode || false;
 
-    if (!content || typeof content !== 'string' || content.trim().length === 0) {
+    if (!content) {
       return createApiResponse({
         error: { code: 'INVALID_INPUT', message: 'Target input cannot be empty or whitespace only.' },
         status: 400,

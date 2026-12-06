@@ -20,17 +20,17 @@ export const GlassCard: React.FC<GlassCardProps> = ({
 
   const variants = {
     default:
-      'bg-[rgba(9,16,29,0.75)] border border-[rgba(56,189,248,0.15)] text-gray-100 shadow-glass',
+      'bg-[rgba(20,29,40,0.68)] border border-[rgba(232,185,95,0.32)] text-[#F4F5F7] shadow-glass',
     subtle:
-      'bg-[rgba(13,22,38,0.5)] border border-[rgba(255,255,255,0.07)] text-gray-200',
+      'bg-[rgba(17,25,35,0.58)] border border-[rgba(232,185,95,0.18)] text-[#E2E6EC]',
     interactive:
-      'bg-[rgba(9,16,29,0.8)] border border-[rgba(56,189,248,0.2)] hover:border-[rgba(56,189,248,0.45)] hover:shadow-glowBlue cursor-pointer text-gray-100',
+      'bg-[rgba(20,29,40,0.74)] border border-[rgba(232,185,95,0.35)] hover:border-[rgba(232,185,95,0.7)] hover:shadow-glowBlue cursor-pointer text-[#F4F5F7]',
     critical:
-      'bg-[rgba(239,68,68,0.08)] border border-[rgba(239,68,68,0.3)] text-red-100',
+      'bg-[rgba(239,68,68,0.09)] border border-[rgba(239,68,68,0.35)] text-red-100',
     safe:
-      'bg-[rgba(16,185,129,0.08)] border border-[rgba(16,185,129,0.3)] text-emerald-100',
+      'bg-[rgba(16,185,129,0.09)] border border-[rgba(16,185,129,0.35)] text-emerald-100',
     accent:
-      'bg-gradient-to-br from-[rgba(56,189,248,0.12)] to-[rgba(2,132,199,0.12)] border border-[rgba(56,189,248,0.3)] text-white',
+      'bg-gradient-to-br from-[rgba(232,185,95,0.14)] to-[rgba(201,154,67,0.08)] border border-[rgba(232,185,95,0.45)] text-[#F4F5F7]',
   };
 
   return (
@@ -38,7 +38,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
       className={clsx(
         baseStyles,
         variants[variant],
-        glow && 'shadow-glowBlue',
+        glow && 'shadow-glowGold',
         className
       )}
       {...props}

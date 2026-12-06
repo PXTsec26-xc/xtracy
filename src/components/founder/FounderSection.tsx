@@ -115,12 +115,12 @@ export const FounderSection: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-black text-white flex items-center gap-2">
-              <User className="w-8 h-8 text-cyan-400" />
+              <User className="w-8 h-8 text-[#E8B95F]" />
               Elliot PXT sec26
             </h1>
             <Badge type="productStatus" value="FOUNDER OF PHANTOMXTRACE" size="sm" />
           </div>
-          <span className="text-xs text-cyan-300 font-mono font-semibold">
+          <span className="text-xs text-[#F5D799] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -130,37 +130,38 @@ export const FounderSection: React.FC = () => {
       </div>
 
       {/* Hero Founder Card (Anonymous & Mysterious Cyber Presentation) */}
-      <div className="relative rounded-2xl bg-[#050b16]/95 border border-sky-500/35 p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div className="relative rounded-2xl bg-[#07111C]/95 border border-[#E8B95F]/35 p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden">
         {/* Subtle Watermarked X in the background */}
         <div className="absolute right-0 top-0 bottom-0 w-80 opacity-5 pointer-events-none flex items-center justify-center">
-          <span className="text-[280px] font-black text-cyan-400 font-sans select-none">X</span>
+          <span className="text-[280px] font-black text-[#E8B95F] font-sans select-none">X</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
           {/* Left: Authentic Hooded Silhouette */}
           <div className="md:col-span-4 flex justify-center md:justify-start">
-            <div className="relative w-44 h-32 sm:w-48 sm:h-36 rounded-2xl overflow-hidden border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.35)] bg-black shrink-0">
+            <div className="relative w-44 h-32 sm:w-48 sm:h-36 rounded-2xl overflow-hidden border border-[#E8B95F]/50 shadow-[0_0_25px_rgba(232,185,95,0.28)] bg-[#07111C] shrink-0">
               <Image
                 src="/brand/founder-silhouette.png"
                 alt="Elliot PXT sec26 (Founder of PhantomXTrace) Silhouette"
                 fill
                 sizes="192px"
-                className="object-cover object-center"
+                className="object-cover object-center sepia-[.45] saturate-[1.25] hue-rotate-[-10deg] contrast-[1.08]"
                 priority
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07111C]/70 via-transparent to-[#E8B95F]/15 pointer-events-none" />
             </div>
           </div>
 
           {/* Right: Official Minimal Lockup & Statement */}
           <div className="md:col-span-8 flex flex-col gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#E8B95F] font-bold block mb-1">
                 FOUNDER &amp; CREATOR OF XTRACY
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
                 ELLIOT PXT sec26
               </h2>
-              <span className="text-lg sm:text-xl font-black text-cyan-300 font-mono tracking-wider block">
+              <span className="text-lg sm:text-xl font-black text-[#F5D799] font-mono tracking-wider block">
                 Founder of PhantomXTrace (PXT)
               </span>
             </div>
@@ -177,11 +178,11 @@ export const FounderSection: React.FC = () => {
               </div>
               <div>
                 <span className="text-gray-400 text-[10px] uppercase block">Research Initiative:</span>
-                <strong className="text-cyan-300">PhantomXTrace (PXT)</strong>
+                <strong className="text-[#F5D799]">PhantomXTrace (PXT)</strong>
               </div>
               <div>
                 <span className="text-gray-400 text-[10px] uppercase block">Official Platform:</span>
-                <a href="https://xtracy.vercel.app/" className="text-cyan-400 hover:underline">
+                <a href="https://xtracy.vercel.app/" className="text-[#E8B95F] hover:underline">
                   https://xtracy.vercel.app/
                 </a>
               </div>
@@ -197,7 +198,7 @@ export const FounderSection: React.FC = () => {
       {/* Founder Statement & Product Vision */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <GlassCard className="p-6 border-gray-800 flex flex-col gap-3">
-          <h3 className="text-base font-bold text-white flex items-center gap-2 text-cyan-400">
+          <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
             <Compass className="w-5 h-5" /> Founder Statement
           </h3>
           <p className="text-xs text-gray-300 leading-relaxed">
@@ -224,7 +225,7 @@ export const FounderSection: React.FC = () => {
 
       {/* Professional Philosophy */}
       <GlassCard className="p-6 border-gray-800 flex flex-col gap-3">
-        <h3 className="text-base font-bold text-white flex items-center gap-2 text-sky-400">
+        <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
           <User className="w-5 h-5" /> Professional Philosophy
         </h3>
         <div className="text-xs text-gray-300 leading-relaxed space-y-2.5">
@@ -239,7 +240,7 @@ export const FounderSection: React.FC = () => {
 
       {/* Project Milestones Chronology */}
       <GlassCard className="p-6 border-gray-800 flex flex-col gap-4">
-        <h3 className="text-base font-bold text-white flex items-center gap-2 text-indigo-400">
+        <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
           <Award className="w-5 h-5" /> Project History &amp; Chronology
         </h3>
         <div className="flex flex-col gap-3">
@@ -249,7 +250,7 @@ export const FounderSection: React.FC = () => {
               className="p-3.5 rounded-xl bg-darkBg-panel/80 border border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div className="flex flex-col gap-0.5">
-                <span className="text-[10px] text-cyan-400 font-mono font-bold">{m.period}</span>
+                <span className="text-[10px] text-[#E8B95F] font-mono font-bold">{m.period}</span>
                 <strong className="text-white text-xs">{m.title}</strong>
                 <p className="text-[11px] text-gray-400 leading-relaxed">{m.desc}</p>
               </div>
@@ -283,13 +284,13 @@ export const FounderSection: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
         <Link
           href="/about"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-sky-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           About Platform →
         </Link>
         <Link
           href="/intellectual-property"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-cyan-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Intellectual Property →
         </Link>
@@ -301,7 +302,7 @@ export const FounderSection: React.FC = () => {
         </Link>
         <Link
           href="/press"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-indigo-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Press &amp; Media Kit →
         </Link>

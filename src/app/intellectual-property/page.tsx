@@ -64,7 +64,7 @@ export default function IntellectualPropertyPage() {
             </h1>
             <Badge type="productStatus" value="IP FRAMEWORK" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -93,7 +93,7 @@ export default function IntellectualPropertyPage() {
           All original software source code, proprietary algorithms (including the XTRACY NEXUS classifier, Entity Graph engine, Temporal Intelligence model, Security Twin, SSRF boundary protection, and PhishLens scoring engine), user interface designs, and architectural dossiers were authored by <strong>Elliot PXT sec26</strong> under the <strong>PhantomXTrace (PXT)</strong> research identity.
         </p>
         <div className="p-4 rounded-xl bg-darkBg-panel border border-gray-800 text-[11px] leading-relaxed flex flex-col gap-2">
-          <strong className="text-sky-300 font-sans uppercase">Distinction Between Claims and Statutory Determinations:</strong>
+          <strong className="text-[#F5D799] font-sans uppercase">Distinction Between Claims and Statutory Determinations:</strong>
           <p className="text-gray-400">
             Statements regarding original authorship represent the founder&apos;s declaration and verifiable development history documented in the repository. They are distinct from independently verified legal ownership determinations or government-issued registration certificates. Statutory registration preparation is actively underway.
           </p>
@@ -103,7 +103,7 @@ export default function IntellectualPropertyPage() {
       {/* Section 2: Trademark Preparation & Common-Law Notice */}
       <GlassCard className="p-6 border-gray-800 flex flex-col gap-4">
         <div className="flex items-center justify-between flex-wrap gap-2 border-b border-gray-800 pb-3">
-          <h3 className="text-base font-bold text-white flex items-center gap-2 text-sky-400">
+          <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
             <Award className="w-5 h-5" /> 2. Proprietary Marks &amp; Common-Law Status
           </h3>
           <span className="text-[10px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800">
@@ -147,7 +147,7 @@ export default function IntellectualPropertyPage() {
               {thirdPartyDeps.map((dep, idx) => (
                 <tr key={idx} className="hover:bg-gray-800/20">
                   <td className="py-2 px-3 font-bold text-white">{dep.name}</td>
-                  <td className="py-2 px-3 text-sky-400">{dep.version}</td>
+                  <td className="py-2 px-3 text-[#E8B95F]">{dep.version}</td>
                   <td className="py-2 px-3 text-emerald-400">{dep.license}</td>
                   <td className="py-2 px-3 text-gray-300 font-sans">{dep.owner}</td>
                 </tr>
@@ -176,7 +176,7 @@ export default function IntellectualPropertyPage() {
         </Link>
         <Link
           href="/founder"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-sky-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Founder Profile →
         </Link>

@@ -117,7 +117,7 @@ export default function FileInspectorToolPage() {
       </div>
 
       {/* Upload Zone */}
-      <GlassCard className="p-8 border-brand-blue/30 flex flex-col items-center justify-center text-center gap-4 border-dashed border-2 cursor-pointer hover:border-brand-cyan transition-all">
+      <GlassCard className="p-8 border-[#E8B95F]/35 flex flex-col items-center justify-center text-center gap-4 border-dashed border-2 cursor-pointer hover:border-brand-cyan transition-all">
         <FileSearch className="w-12 h-12 text-brand-cyan animate-pulse" />
         <div className="flex flex-col gap-1">
           <strong className="text-white text-sm">Select Local File to Hash & Audit Integrity</strong>
@@ -160,12 +160,12 @@ export default function FileInspectorToolPage() {
             </GlassCard>
 
             <GlassCard className="p-5 border-gray-800 flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-purple-950 text-purple-400">
+              <div className="p-3 rounded-xl bg-[#141D28] text-[#E8B95F]">
                 <Layers className="w-5 h-5" />
               </div>
               <div>
                 <span className="text-[10px] text-gray-400 font-bold uppercase block">File Size</span>
-                <span className="text-sm font-extrabold text-purple-300 font-mono">
+                <span className="text-sm font-extrabold text-[#F5D799] font-mono">
                   {(fileInfo.size / (1024 * 1024)).toFixed(2)} MB ({fileInfo.size.toLocaleString()} bytes)
                 </span>
               </div>
@@ -254,8 +254,8 @@ export default function FileInspectorToolPage() {
             {/* SHA-512 */}
             <div className="p-3.5 rounded-xl bg-darkBg-panel border border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex flex-col gap-1 overflow-hidden">
-                <span className="text-[10px] text-purple-400 font-bold uppercase">SHA-512 Digest:</span>
-                <code className="text-purple-300 font-mono text-xs break-all select-all">
+                <span className="text-[10px] text-[#E8B95F] font-bold uppercase">SHA-512 Digest:</span>
+                <code className="text-[#F5D799] font-mono text-xs break-all select-all">
                   {fileInfo.sha512}
                 </code>
               </div>

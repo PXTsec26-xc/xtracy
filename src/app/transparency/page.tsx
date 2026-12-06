@@ -35,7 +35,7 @@ export default function TransparencyPage() {
             </h1>
             <Badge type="productStatus" value="TECHNICAL DISCLOSURES" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>

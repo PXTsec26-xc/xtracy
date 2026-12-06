@@ -83,7 +83,7 @@ export default function UrlGuardPage() {
       </div>
 
       {/* Input Section */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleScan} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <label htmlFor="url-guard-input" className="sr-only">
@@ -104,7 +104,7 @@ export default function UrlGuardPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Inspecting URL DNA...' : 'Audit Target URL'}</span>
@@ -144,7 +144,7 @@ export default function UrlGuardPage() {
           {/* Posture & Key Metrics Banner */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Risk Gauge Card */}
-            <GlassCard className="p-6 border-brand-blue/30 flex flex-col justify-between items-center text-center gap-3">
+            <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col justify-between items-center text-center gap-3">
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Calculated Risk Index</span>
               <div className="relative flex items-center justify-center">
                 <div
@@ -286,7 +286,7 @@ export default function UrlGuardPage() {
             </div>
             <Link
               href={`/assistant?query=${encodeURIComponent(`Explain URL Guard results for ${result.normalizedUrl} with risk score ${result.riskScore}/100`)}`}
-              className="px-6 py-2.5 rounded-xl bg-brand-cyan text-black font-extrabold text-xs hover:scale-105 transition-all shrink-0"
+              className="px-6 py-2.5 rounded-xl bg-[#E8B95F] text-[#07111C] font-extrabold text-xs hover:scale-105 transition-all shrink-0"
             >
               Consult XTRACY AI
             </Link>

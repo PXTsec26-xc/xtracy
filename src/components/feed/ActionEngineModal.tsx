@@ -22,7 +22,7 @@ export const ActionEngineModal: React.FC<ActionEngineModalProps> = ({ report, on
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <GlassCard className="max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 flex flex-col gap-6 border-brand-blue/40 shadow-2xl">
+      <GlassCard className="max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 flex flex-col gap-6 border-[#E8B95F]/40 shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between border-b border-gray-800 pb-4">
           <div className="flex flex-col gap-2">
@@ -43,7 +43,7 @@ export const ActionEngineModal: React.FC<ActionEngineModalProps> = ({ report, on
         </div>
 
         {/* Core Personal Relevance Box */}
-        <div className="p-4 rounded-xl bg-gradient-to-r from-brand-blue/15 via-darkBg-panel to-brand-violet/15 border border-brand-blue/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-gradient-to-r from-brand-blue/15 via-darkBg-panel to-brand-violet/15 border border-[#E8B95F]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan shrink-0">
               <UserCheck className="w-6 h-6" />
@@ -124,20 +124,20 @@ export const ActionEngineModal: React.FC<ActionEngineModalProps> = ({ report, on
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase text-purple-400 tracking-wider mb-2">
+              <h4 className="text-xs font-bold uppercase text-[#E8B95F] tracking-wider mb-2">
                 Key Cybersecurity Concepts Involved
               </h4>
               <div className="flex flex-wrap gap-2">
                 {report.student.concepts.map((c, i) => (
-                  <span key={i} className="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-800 text-purple-300 text-xs font-semibold">
+                  <span key={i} className="px-3 py-1 rounded-lg bg-[#141D28]/80 border border-[#E8B95F]/35 text-[#F5D799] text-xs font-semibold">
                     {c}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="p-3 bg-blue-950/40 border border-blue-800/60 rounded-xl text-xs text-blue-200">
-              <span className="font-bold text-brand-cyan">Educational Note: </span>
+            <div className="p-3 bg-[#141D28] border border-[#E8B95F]/35 rounded-xl text-xs text-[#C5CBD2]">
+              <span className="font-bold text-[#E8B95F]">Educational Note: </span>
               {report.student.educationalNote}
             </div>
 
@@ -161,7 +161,7 @@ export const ActionEngineModal: React.FC<ActionEngineModalProps> = ({ report, on
               </div>
               <div className="p-3 rounded-xl bg-gray-900 border border-gray-800">
                 <span className="text-[10px] text-gray-400 uppercase font-bold">MITRE ATT&CK ID</span>
-                <p className="text-sm font-bold text-purple-300">{report.professional.mitreAttackId || 'N/A'}</p>
+                <p className="text-sm font-bold text-[#F5D799]">{report.professional.mitreAttackId || 'N/A'}</p>
               </div>
             </div>
 

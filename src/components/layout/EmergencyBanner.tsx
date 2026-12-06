@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export const EmergencyBanner: React.FC = () => {
   return (
-    <div className="bg-gradient-to-r from-red-950 via-darkBg-card to-purple-950 border-b border-red-800/50 text-gray-200 text-xs px-4 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 backdrop-blur-md sticky top-0 z-50">
+    <div className="bg-gradient-to-r from-red-950/80 via-[#111923] to-[#141D28] border-b border-red-800/50 text-gray-200 text-xs px-4 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 backdrop-blur-md sticky top-0 z-50">
       {/* Left Notice */}
       <div className="flex items-center gap-2 text-center sm:text-left">
         <AlertCircle className="w-4 h-4 text-red-400 shrink-0 animate-pulse" />
@@ -17,7 +17,7 @@ export const EmergencyBanner: React.FC = () => {
             112 (Universal)
           </a>{' '}
           | Women&apos;s Helpline{' '}
-          <a href="tel:181" className="font-bold text-purple-300 underline">
+          <a href="tel:181" className="font-bold text-[#F5D799] underline">
             181
           </a>{' '}
           | Cybercrime{' '}

@@ -108,7 +108,7 @@ export default function IncidentNotesPage() {
       </div>
 
       {/* Incident Case Banner */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <input
             type="text"
@@ -151,7 +151,7 @@ export default function IncidentNotesPage() {
           </h2>
           <button
             onClick={addEntry}
-            className="px-3.5 py-1.5 rounded-xl bg-brand-cyan text-black font-extrabold text-xs flex items-center gap-1 hover:scale-105 transition-all shadow-glowCyan"
+            className="px-3.5 py-1.5 rounded-xl bg-[#E8B95F] text-[#07111C] font-extrabold text-xs flex items-center gap-1 hover:scale-105 transition-all shadow-glowCyan"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Action Log</span>

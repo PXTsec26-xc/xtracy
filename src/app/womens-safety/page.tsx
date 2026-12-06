@@ -20,7 +20,7 @@ export default function WomensSafetyPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-black text-white flex items-center gap-2">
-              <Heart className="w-7 h-7 text-purple-400" />
+              <Heart className="w-7 h-7 text-[#E8B95F]" />
               Women&apos;s Safety & Privacy Center
             </h1>
             <Badge type="productStatus" value="100% PRIVATE & LOCAL" size="sm" />
@@ -46,7 +46,7 @@ export default function WomensSafetyPage() {
       <IndiaEmergencyCenter />
 
       {/* Prominent Emergency Assistance Triage Card */}
-      <GlassCard className="p-6 border-red-500/40 bg-gradient-to-r from-red-950/40 via-darkBg-card to-purple-950/40 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <GlassCard className="p-6 border-red-500/40 bg-gradient-to-r from-red-950/40 via-darkBg-card to-[#141D28] flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-2xl bg-red-950 border border-red-700/60 flex items-center justify-center text-red-400 shrink-0">
             <ShieldAlert className="w-6 h-6 animate-pulse" />
@@ -91,10 +91,10 @@ export default function WomensSafetyPage() {
 
         <div className="grid grid-cols-1 gap-6">
           {WOMEN_SAFETY_GUIDES.map((guide) => (
-            <GlassCard key={guide.id} className="p-6 border-purple-500/20 flex flex-col gap-4">
+            <GlassCard key={guide.id} className="p-6 border-[#E8B95F]/20 flex flex-col gap-4">
               <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-                <h3 className="text-base font-bold text-white text-purple-300">{guide.title}</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 text-[11px] font-bold border border-purple-800">
+                <h3 className="text-base font-bold text-white text-[#F5D799]">{guide.title}</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#141D28] text-[#F5D799] text-[11px] font-bold border border-[#E8B95F]/35">
                   {guide.category}
                 </span>
               </div>

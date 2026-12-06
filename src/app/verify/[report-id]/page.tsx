@@ -231,7 +231,7 @@ export default function ReportVerifyPage() {
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs flex items-center gap-2 hover:brightness-110 transition-all"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs flex items-center gap-2 hover:brightness-110 transition-all"
             >
               <SearchCheck className="w-4 h-4" />
               <span>Run Local SHA-256 / Signature Check</span>

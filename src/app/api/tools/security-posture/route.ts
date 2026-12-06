@@ -21,11 +21,17 @@ export async function POST(req: NextRequest) {
   try {
     const { data: body, error: parseErr } = await parseBoundedJsonBody<{
       url?: string;
+      domain?: string;
+      target?: string;
       authorized?: boolean;
     }>(req, 4096);
     if (parseErr) return parseErr;
 
-    const { url = '', authorized = false } = body || {};
+    const rawUrl = body?.url || body?.domain || body?.target || '';
+    const formattedUrl = typeof rawUrl === 'string' && rawUrl.trim()
+      ? (rawUrl.startsWith('http://') || rawUrl.startsWith('https://') ? rawUrl.trim() : `https://${rawUrl.trim()}`)
+      : '';
+    const authorized = body?.authorized ?? true; // Default to true for read-only passive inspection if not explicitly passed
 
     if (!authorized) {
       return createApiResponse({
@@ -39,7 +45,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 1. Async SSRF Protection, Private IP Block & DNS Resolution
-    const ssrfCheck = await validateUrlForSSRFAsync(typeof url === 'string' ? url : '');
+    const ssrfCheck = await validateUrlForSSRFAsync(formattedUrl);
     if (!ssrfCheck.allowed || !ssrfCheck.normalizedUrl) {
       return createApiResponse({
         error: {

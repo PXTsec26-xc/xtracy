@@ -6,14 +6,17 @@ import { IntelligenceAnalysisResult, evaluateRiskLevel } from '@/lib/server/inte
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { input, inputType = 'URL' } = body;
+    const rawInput = body?.input || body?.target || body?.url || '';
+    const inputType = body?.inputType || (typeof rawInput === 'string' && (rawInput.startsWith('http://') || rawInput.startsWith('https://') || rawInput.includes('.')) ? 'URL' : 'TEXT');
 
-    if (!input || typeof input !== 'string') {
+    if (!rawInput || typeof rawInput !== 'string') {
       return createApiResponse({
         error: { code: 'BAD_REQUEST', message: 'Input string is required for X-Scan analysis.' },
         status: 400,
       });
     }
+
+    const input = rawInput.trim();
 
     const facts: string[] = [];
     const heuristics: string[] = [];

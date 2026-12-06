@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] py-8 px-4 animate-fadeIn">
-      <GlassCard className="max-w-md w-full p-8 border-brand-blue/30 shadow-2xl flex flex-col gap-6 text-center">
+      <GlassCard className="max-w-md w-full p-8 border-[#E8B95F]/35 shadow-2xl flex flex-col gap-6 text-center">
         <div className="w-12 h-12 rounded-2xl bg-brand-blue/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan shadow-glowBlue mx-auto">
           <KeyRound className="w-6 h-6" />
         </div>
@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue transition-all flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue transition-all flex items-center justify-center gap-2 mt-2"
             >
               <span>{isLoading ? 'Sending...' : 'Send Reset Link'}</span>
               <ArrowRight className="w-4 h-4" />

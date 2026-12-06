@@ -1,104 +1,162 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/useAuthStore';
-import { User, LogIn, UserPlus, Shield, Settings, LogOut, ChevronDown, Lock, ShieldCheck } from 'lucide-react';
+import { User, LogIn, UserPlus, Shield, Settings, LogOut, Lock, ShieldCheck } from 'lucide-react';
 
 export const UserNavMenu: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuthStore();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  if (!isAuthenticated || !user) {
-    return (
-      <div className="flex items-center gap-2">
-        <Link
-          href="/login"
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gray-900/80 hover:bg-gray-800 border border-gray-800 text-xs font-semibold text-gray-200 transition-all"
-        >
-          <LogIn className="w-3.5 h-3.5 text-brand-cyan" />
-          <span>Sign In</span>
-        </Link>
-        <Link
-          href="/signup"
-          className="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white text-xs font-bold shadow-glowBlue hover:scale-105 transition-all"
-        >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>Sign Up</span>
-        </Link>
-      </div>
-    );
-  }
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
+
+  const initials = isAuthenticated && user?.fullName
+    ? user.fullName.trim().charAt(0).toUpperCase()
+    : 'E';
 
   return (
-    <div className="relative">
+    <div className="relative" ref={menuRef}>
       <button
-        onClick={() => setDropdownOpen(!dropdownOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gray-900/90 border border-brand-blue/40 text-xs font-semibold text-white hover:border-brand-cyan transition-all shadow-sm"
+        type="button"
+        onClick={() => setDropdownOpen((v) => !v)}
+        aria-expanded={dropdownOpen}
+        aria-controls="user-account-popover"
+        aria-label={
+          isAuthenticated && user
+            ? `Account menu for ${user.fullName}`
+            : 'Account and identity menu'
+        }
+        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[rgba(20,29,40,0.78)] hover:bg-[rgba(28,40,54,0.92)] border border-[rgba(232,185,95,0.42)] hover:border-[#E8B95F] flex items-center justify-center text-sm font-bold text-[#F4F5F7] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_14px_rgba(0,0,0,0.45)]"
       >
-        <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-brand-blue to-brand-violet flex items-center justify-center font-bold text-[10px] text-white">
-          {user.fullName.substring(0, 2).toUpperCase()}
-        </div>
-        <span className="max-w-[100px] truncate hidden sm:inline">{user.fullName}</span>
-        <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+        <span className="bg-gradient-to-b from-[#F4F5F7] to-[#E8B95F] bg-clip-text text-transparent font-display">
+          {initials}
+        </span>
       </button>
 
       {dropdownOpen && (
-        <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-darkBg-card/95 border border-brand-blue/30 backdrop-blur-xl p-2 shadow-2xl z-50 flex flex-col gap-1 text-xs animate-fadeIn">
-          <div className="p-2.5 border-b border-gray-800">
-            <p className="font-bold text-white truncate">{user.fullName}</p>
-            <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
-            <span className="inline-block mt-1 px-2 py-0.5 rounded bg-brand-blue/20 text-brand-cyan font-bold text-[10px]">
-              {user.userRole}
-            </span>
-          </div>
+        <div
+          id="user-account-popover"
+          className="absolute right-0 mt-3 w-64 rounded-2xl bg-[rgba(13,22,34,0.96)] border border-[rgba(232,185,95,0.38)] backdrop-blur-2xl p-2 shadow-2xl z-50 flex flex-col gap-1 text-xs animate-fadeIn"
+        >
+          {isAuthenticated && user ? (
+            <>
+              <div className="p-2.5 border-b border-[rgba(232,185,95,0.2)]">
+                <p className="font-bold text-[#F4F5F7] truncate">{user.fullName}</p>
+                <p className="text-[11px] text-[#C5CBD2] truncate">{user.email}</p>
+                <span className="inline-block mt-1 px-2 py-0.5 rounded bg-[rgba(232,185,95,0.16)] text-[#E8B95F] border border-[rgba(232,185,95,0.3)] font-bold text-[10px]">
+                  {user.userRole}
+                </span>
+              </div>
 
-          <Link
-            href="/dashboard"
-            onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-2 p-2 rounded-lg text-gray-200 hover:bg-gray-800 hover:text-white"
-          >
-            <Shield className="w-4 h-4 text-brand-cyan" />
-            <span>Personal Dashboard</span>
-          </Link>
+              <Link
+                href="/dashboard"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <Shield className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Personal Dashboard</span>
+              </Link>
 
-          <Link
-            href="/profile"
-            onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-2 p-2 rounded-lg text-gray-200 hover:bg-gray-800 hover:text-white"
-          >
-            <User className="w-4 h-4 text-purple-400" />
-            <span>Profile Settings</span>
-          </Link>
+              <Link
+                href="/profile"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <User className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Profile Settings</span>
+              </Link>
 
-          <Link
-            href="/privacy-control"
-            onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-2 p-2 rounded-lg text-gray-200 hover:bg-gray-800 hover:text-white"
-          >
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Privacy & Data Control</span>
-          </Link>
+              <Link
+                href="/privacy-control"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Privacy &amp; Data Control</span>
+              </Link>
 
-          <Link
-            href="/settings/security"
-            onClick={() => setDropdownOpen(false)}
-            className="flex items-center gap-2 p-2 rounded-lg text-gray-200 hover:bg-gray-800 hover:text-white"
-          >
-            <Settings className="w-4 h-4 text-amber-400" />
-            <span>Account Security</span>
-          </Link>
+              <Link
+                href="/settings/security"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <Settings className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Account Security</span>
+              </Link>
 
-          <button
-            onClick={() => {
-              setDropdownOpen(false);
-              logout();
-            }}
-            className="flex items-center gap-2 p-2 rounded-lg text-red-400 hover:bg-red-950/40 font-bold border-t border-gray-800/80 mt-1"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setDropdownOpen(false);
+                  logout();
+                }}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-red-400 hover:bg-red-950/40 font-bold border-t border-[rgba(232,185,95,0.18)] mt-1 w-full text-left"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span>Sign Out</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="p-2.5 border-b border-[rgba(232,185,95,0.2)]">
+                <p className="font-bold text-[#F4F5F7]">XTRACY 2.0 Console</p>
+                <p className="text-[11px] text-[#C5CBD2]">Zero-knowledge guest session active</p>
+              </div>
+
+              <Link
+                href="/login"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <LogIn className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Sign In</span>
+              </Link>
+
+              <Link
+                href="/signup"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#E8B95F] font-semibold hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <UserPlus className="w-4 h-4" aria-hidden="true" />
+                <span>Create Account</span>
+              </Link>
+
+              <Link
+                href="/safe-vault"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors border-t border-[rgba(232,185,95,0.15)] mt-1"
+              >
+                <Lock className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Open Encrypted Vault</span>
+              </Link>
+
+              <Link
+                href="/privacy-control"
+                onClick={() => setDropdownOpen(false)}
+                className="flex items-center gap-2.5 p-2 rounded-xl text-[#C5CBD2] hover:text-[#F4F5F7] hover:bg-[rgba(232,185,95,0.12)] transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#E8B95F]" aria-hidden="true" />
+                <span>Privacy &amp; Accessibility</span>
+              </Link>
+            </>
+          )}
         </div>
       )}
     </div>

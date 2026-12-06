@@ -53,7 +53,7 @@ export default function OwnershipPage() {
             </h1>
             <Badge type="productStatus" value="SOLE FOUNDER RECORD" size="sm" />
           </div>
-          <span className="text-xs text-sky-400 font-mono font-semibold">
+          <span className="text-xs text-[#E8B95F] font-mono font-semibold">
             Founder of PhantomXTrace (PXT)
           </span>
         </div>
@@ -105,8 +105,8 @@ export default function OwnershipPage() {
           </ul>
         </GlassCard>
 
-        <GlassCard className="p-6 border-indigo-500/30 flex flex-col gap-3">
-          <h3 className="text-base font-bold text-indigo-400 flex items-center gap-2">
+        <GlassCard className="p-6 border-[#E8B95F]/30 flex flex-col gap-3">
+          <h3 className="text-base font-bold text-[#E8B95F] flex items-center gap-2">
             <Lock className="w-5 h-5" /> Permissive Third-Party Libraries
           </h3>
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-gray-300">
@@ -123,7 +123,7 @@ export default function OwnershipPage() {
       {/* Section 3: Git Commit Provenance Audit Trail */}
       <GlassCard className="p-6 border-gray-800 flex flex-col gap-4">
         <div className="flex items-center justify-between flex-wrap gap-2 border-b border-gray-800 pb-3">
-          <h3 className="text-base font-bold text-white flex items-center gap-2 text-sky-400">
+          <h3 className="text-base font-bold text-white flex items-center gap-2 text-[#E8B95F]">
             <GitBranch className="w-5 h-5" /> 3. Verified Version Control Audit Trail
           </h3>
           <span className="text-[10px] font-mono text-gray-400">
@@ -163,13 +163,13 @@ export default function OwnershipPage() {
         </Link>
         <Link
           href="/legal"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-indigo-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Legal Terms →
         </Link>
         <Link
           href="/founder"
-          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-sky-400 transition-all"
+          className="p-3 rounded-xl bg-darkBg-panel hover:bg-gray-800 border border-gray-800 text-center text-xs font-bold text-[#E8B95F] transition-all"
         >
           Founder Profile →
         </Link>

@@ -22,7 +22,7 @@ export default function VerifyEmailPage() {
 
         <Link
           href="/dashboard"
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-electric text-white font-extrabold text-xs shadow-glowBlue flex items-center justify-center gap-2"
+          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue flex items-center justify-center gap-2"
         >
           <span>Go to Personal Dashboard</span>
           <ArrowRight className="w-4 h-4" />

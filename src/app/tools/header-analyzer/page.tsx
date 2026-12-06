@@ -85,7 +85,7 @@ export default function HeaderAnalyzerPage() {
       </div>
 
       {/* Input */}
-      <GlassCard className="p-6 border-brand-blue/30 flex flex-col gap-4">
+      <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col gap-4">
         <form onSubmit={handleAnalyze} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Shield className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
@@ -101,7 +101,7 @@ export default function HeaderAnalyzerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#F5D799] via-[#E8B95F] to-[#C99A43] text-[#07111C] font-extrabold text-xs shadow-glowBlue hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Inspecting Live Headers...' : 'Audit Headers'}</span>
@@ -141,7 +141,7 @@ export default function HeaderAnalyzerPage() {
           {/* Top Score Banner */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Grade & Score */}
-            <GlassCard className="p-6 border-brand-blue/30 flex flex-col justify-between items-center text-center gap-3">
+            <GlassCard className="p-6 border-[#E8B95F]/35 flex flex-col justify-between items-center text-center gap-3">
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Security Header Grade</span>
               <div className="flex flex-col items-center">
                 <span
@@ -185,7 +185,7 @@ export default function HeaderAnalyzerPage() {
                   <span className="text-white font-bold">{result.summary.weakCount} Headers</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-darkBg-panel border border-gray-800">
-                  <span className="text-[10px] text-purple-400 block font-bold">Latency</span>
+                  <span className="text-[10px] text-[#E8B95F] block font-bold">Latency</span>
                   <span className="text-white font-bold">{result.latencyMs} ms</span>
                 </div>
               </div>
@@ -228,11 +228,11 @@ export default function HeaderAnalyzerPage() {
                     item.status === 'OPTIMAL'
                       ? 'bg-emerald-950/20 border-emerald-800/40'
                       : item.status === 'ACCEPTABLE'
-                      ? 'bg-blue-950/20 border-blue-800/40'
+                      ? 'bg-[#141D28]/60 border-[#E8B95F]/30'
                       : item.status === 'WEAK'
                       ? 'bg-amber-950/20 border-amber-800/40'
                       : item.status === 'LEAK'
-                      ? 'bg-purple-950/20 border-purple-800/40'
+                      ? 'bg-[#141D28]/60 border-[#E8B95F]/30'
                       : 'bg-red-950/20 border-red-800/40'
                   }`}
                 >
@@ -256,11 +256,11 @@ export default function HeaderAnalyzerPage() {
                         item.status === 'OPTIMAL'
                           ? 'bg-emerald-900 text-emerald-300'
                           : item.status === 'ACCEPTABLE'
-                          ? 'bg-blue-900 text-blue-300'
+                          ? 'bg-[#1A2432] text-[#C5CBD2]'
                           : item.status === 'WEAK'
                           ? 'bg-amber-900 text-amber-300'
                           : item.status === 'LEAK'
-                          ? 'bg-purple-900 text-purple-300'
+                          ? 'bg-[#1A2432] text-[#F5D799]'
                           : 'bg-red-900 text-red-300'
                       }`}
                     >
@@ -309,7 +309,7 @@ export default function HeaderAnalyzerPage() {
             </div>
             <Link
               href={`/assistant?query=${encodeURIComponent(`How do I configure missing security headers for ${result.targetUrl} with grade ${result.grade}?`)}`}
-              className="px-6 py-2.5 rounded-xl bg-brand-cyan text-black font-extrabold text-xs hover:scale-105 transition-all shrink-0"
+              className="px-6 py-2.5 rounded-xl bg-[#E8B95F] text-[#07111C] font-extrabold text-xs hover:scale-105 transition-all shrink-0"
             >
               Ask AI Remediation
             </Link>

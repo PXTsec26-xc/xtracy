@@ -62,7 +62,7 @@ export default function AccessibilityCenterPage() {
                 onClick={() => handleTextSizeChange(key as any)}
                 className={`flex-1 py-2.5 rounded-xl border text-xs font-bold transition-all ${
                   textSize === key
-                    ? 'bg-brand-blue text-white border-brand-cyan shadow-glowBlue'
+                    ? 'bg-[#E8B95F] text-[#07111C] border-brand-cyan shadow-glowBlue'
                     : 'bg-darkBg-panel text-gray-400 border-gray-800 hover:text-white'
                 }`}
               >
@@ -103,7 +103,7 @@ export default function AccessibilityCenterPage() {
         <GlassCard className="p-6 border-gray-800 flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
-              <ZapOff className="w-5 h-5 text-purple-400" />
+              <ZapOff className="w-5 h-5 text-[#E8B95F]" />
               <h3 className="text-sm font-bold text-white uppercase tracking-wider">Reduced Motion</h3>
             </div>
             <p className="text-xs text-gray-400">Disable background animations, transitions, and pulsing highlights.</p>
@@ -117,7 +117,7 @@ export default function AccessibilityCenterPage() {
             }}
             className={`w-full py-3 rounded-xl border font-bold text-xs transition-all flex items-center justify-center gap-2 ${
               reducedMotion
-                ? 'bg-purple-600 text-white border-purple-400 font-extrabold'
+                ? 'bg-[#E8B95F] text-[#07111C] border-[#E8B95F] font-extrabold'
                 : 'bg-darkBg-panel text-gray-300 border-gray-800 hover:border-gray-700'
             }`}
           >
